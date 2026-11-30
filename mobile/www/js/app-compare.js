@@ -149,6 +149,7 @@ function cmp_savePlan() {
   const plans = cmp_getPlans();
   plans.unshift({ id: Date.now(), name, ts: Date.now(), data: cmp_planData() });
   cmp_setPlans(plans);
+  if (window.tosCount) tosCount("plan-save");
   nameEl.value = "";
   cmp_renderPlans();
 }
@@ -409,6 +410,14 @@ function cmp_init() {
       if (ho.courses2) CMP_SAVED.courses2 = ho.courses2;
       if (Array.isArray(ho.targets) && ho.targets.length) CMP_SAVED.targets = ho.targets;
     }
+  } catch (e) { /* 忽略 */ }
+  /* URL 参数（ucplan 等外站带入）：cc_name / major_query / targets，优先于本机保存 */
+  try {
+    const qs = new URLSearchParams(location.search);
+    const qCc = qs.get("cc_name"), qMajor = qs.get("major_query"), qTg = qs.get("targets");
+    if (qCc) CMP_SAVED.cc_name = qCc;
+    if (qMajor) CMP_SAVED.major_query = qMajor;
+    if (qTg) CMP_SAVED.targets = qTg.split(",").map(s => s.trim()).filter(Boolean);
   } catch (e) { /* 忽略 */ }
   if (CMP_SAVED.cc_name) {
     cmp_applySelect(cc, CMP_SAVED.cc_name);
@@ -745,6 +754,7 @@ function cmp_run() {
     box.innerHTML = `<div class="alert">${cmp_escape(t("alert_no_targets"))}</div>`;
     return;
   }
+  if (window.tosCount) tosCount("compare-run");
   btn.disabled = true;
   box.innerHTML = skelHTML();
   _cmpExcluded = new Set();
