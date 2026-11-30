@@ -1,5 +1,5 @@
 /* Transfer OS service worker — offline-first cache for the static app shell */
-const CACHE = 'transfer-os-v47';
+const CACHE = 'transfer-os-v48';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const ASSETS = [
   './css/app.css',
   './js/i18n.js',
   './js/gc.js',
+  './js/plan-share.js',
   './js/artic-gz-1.js',
   './js/artic-gz-2.js',
   './js/artic-gz-3.js',

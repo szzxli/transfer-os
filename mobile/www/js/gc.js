@@ -24,7 +24,7 @@
   if (skip) return;
   w.goatcounter = {
     path: function () {
-      var allowed = ['reddit', 'transfer-center', 'seo', 'x', 'x-bio', 'seo-transfer-copy'];
+      var allowed = ['reddit', 'transfer-center', 'seo', 'x', 'x-bio', 'seo-transfer-copy', 'plan-link'];
       var ref = null;
       try { ref = new URLSearchParams(q).get('ref'); } catch (e) {}
       if (allowed.indexOf(ref) === -1) ref = null;

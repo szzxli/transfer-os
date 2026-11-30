@@ -527,3 +527,18 @@ details.more summary { font-size: 14px; color: var(--brand1); cursor: pointer; p
   .exp-toggle { padding: 6px 0; }
 }
 .btn, .langswitch button, .tabbar a { min-height: 44px; }
+
+/* Print for counselor: one-page summary sheet */
+#printSheet { display: none; }
+@media print {
+  body * { visibility: hidden; }
+  #printSheet, #printSheet * { visibility: visible; }
+  #printSheet {
+    display: block; position: absolute; inset: 0; padding: 24px;
+    font-size: 13px; line-height: 1.5; color: #000; background: #fff;
+  }
+  #printSheet h1 { font-size: 18px; margin: 0 0 12px; }
+  #printSheet ul { margin: 4px 0 12px 18px; padding: 0; }
+  #printSheet .print-foot { margin-top: 20px; font-size: 11px; word-break: break-all; }
+  @page { margin: 12mm; }
+}

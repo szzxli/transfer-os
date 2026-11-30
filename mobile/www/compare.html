@@ -6,6 +6,7 @@
 <title data-i18n="title_compare">Transfer OS · Course Comparison</title>
 <link rel="stylesheet" href="css/app.css?v=33">
 <script src="js/gc.js?v=1"></script>
+<script src="js/plan-share.js?v=1"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#132625">
@@ -88,8 +89,14 @@
       <button class="btn ghost sm" onclick="cmp_savePlan()" data-i18n="btn_save_plan"></button>
     </div>
     <div id="planList"></div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn ghost sm" onclick="cmp_printCounselor()" data-i18n="btn_print_counselor"></button>
+      <button class="btn ghost sm" onclick="cmp_copyPlanLink()" data-i18n="btn_copy_link"></button>
+    </div>
+    <div id="planLinkSlot"></div>
   </div>
   <div id="planDiff"></div>
+  <div id="printSheet" hidden></div>
 
   <div id="result"></div>
 
