@@ -138,6 +138,10 @@ textarea { min-height: 76px; resize: vertical; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .checkline { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 15px; }
 .checkline input { width: 20px; height: 20px; accent-color: var(--brand1); }
+.transcript-box { margin-top: 8px; }
+.transcript-match { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 15px; }
+.transcript-match input { width: 20px; height: 20px; accent-color: var(--brand1); flex-shrink: 0; }
+.transcript-match .grade { color: var(--muted); font-size: 13px; }
 
 /* ---------- 芯片多选 ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
