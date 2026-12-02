@@ -800,6 +800,137 @@ function cmp_addCourse(code) {
   document.getElementById("courseSugg").hidden = true;
 }
 
+/* 非官方成绩单粘贴：只在本机解析粘贴文字，匹配当前课程框对应学校的课程索引。
+ * 粘贴内容不进入任何请求；统计只发固定事件名。 */
+let CMP_TRANSCRIPT_MATCHES = [];
+function cmp_transcriptText(key, fallback, params) {
+  try {
+    if (typeof t === "function") {
+      const v = t(key, params);
+      if (v && v !== key) return v;
+    }
+  } catch (e) {}
+  return fallback;
+}
+function cmp_normCourseCode(code) {
+  if (typeof cp_normCode === "function") return cp_normCode(code);
+  return String(code == null ? "" : code).trim().toUpperCase().replace(/[-._]/g, " ").replace(/\s+/g, " ");
+}
+function cmp_flatCourseCode(code) {
+  return cmp_normCourseCode(code).replace(/ /g, "");
+}
+function cmp_transcriptGrade(line) {
+  const tokens = String(line || "").toUpperCase().split(/[^A-Z0-9+]+/).filter(Boolean);
+  const grades = new Set(["A", "B", "C", "D", "F", "W", "NP", "P", "CR", "NC", "I", "WU", "AU", "IP"]);
+  for (let i = tokens.length - 1; i >= 0; i--) {
+    if (grades.has(tokens[i])) return tokens[i];
+  }
+  return "";
+}
+function cmp_parseTranscript(text, index) {
+  const byFlat = new Map();
+  for (const c of (index || [])) {
+    const flat = cmp_flatCourseCode(c && c.code);
+    if (flat && !byFlat.has(flat)) byFlat.set(flat, c);
+  }
+  const found = new Map();
+  for (const rawLine of String(text || "").split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const tokens = line.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+    let hit = null;
+    for (let i = 0; i < tokens.length && !hit; i++) {
+      for (let n = 3; n >= 1; n--) {
+        if (i + n > tokens.length) continue;
+        const cand = byFlat.get(tokens.slice(i, i + n).join(""));
+        if (cand) { hit = cand; break; }
+      }
+    }
+    if (!hit) continue;
+    const grade = cmp_transcriptGrade(line);
+    const checked = !(grade === "W" || grade === "F" || grade === "NP");
+    const key = cmp_flatCourseCode(hit.code);
+    if (!found.has(key)) {
+      found.set(key, { code: hit.code, title: hit.title || "", grade, checked });
+    } else {
+      const prev = found.get(key);
+      if (checked && !prev.checked) { prev.checked = true; prev.grade = grade; }
+    }
+  }
+  return [...found.values()];
+}
+function cmp_transcriptIndexForBox(box) {
+  if (box === "courses2") {
+    if (!CMP_COURSES2 || !CMP_COURSES2.length) cmp_buildCourseIndex2();
+    return CMP_COURSES2;
+  }
+  if (!CMP_COURSES || !CMP_COURSES.length) cmp_buildCourseIndex();
+  return CMP_COURSES;
+}
+function cmp_toggleTranscriptPaste(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const box = document.getElementById("transcriptPaste");
+  if (!box) return;
+  box.hidden = !box.hidden;
+  if (!box.hidden) {
+    const ta = document.getElementById("transcriptText");
+    if (ta && ta.focus) ta.focus();
+  }
+}
+function cmp_renderTranscriptMatches(matches) {
+  CMP_TRANSCRIPT_MATCHES = matches || [];
+  const box = document.getElementById("transcriptMatches");
+  const msg = document.getElementById("transcriptMsg");
+  if (box) {
+    box.innerHTML = CMP_TRANSCRIPT_MATCHES.map((m, i) =>
+      `<label class="transcript-match"><input type="checkbox" class="transcript-course" data-i="${i}"${m.checked ? " checked" : ""} onchange="cmp_transcriptToggle(${i}, this.checked)"><span><b>${cmp_escape(m.code)}</b>${m.title ? ` — ${cmp_escape(m.title)}` : ""}${m.grade ? ` <span class="grade">${cmp_escape(m.grade)}</span>` : ""}</span></label>`).join("");
+  }
+  if (msg) {
+    msg.textContent = CMP_TRANSCRIPT_MATCHES.length ? "" :
+      cmp_transcriptText("transcript_none", "No course codes matched this college. Check the pasted text or the selected college.");
+  }
+  return CMP_TRANSCRIPT_MATCHES;
+}
+function cmp_transcriptToggle(i, checked) {
+  if (CMP_TRANSCRIPT_MATCHES[i]) CMP_TRANSCRIPT_MATCHES[i].checked = !!checked;
+}
+function cmp_findTranscriptCourses() {
+  const ta = document.getElementById("transcriptText");
+  const matches = cmp_parseTranscript(ta ? ta.value : "", cmp_transcriptIndexForBox(CMP_COURSE_BOX));
+  return cmp_renderTranscriptMatches(matches);
+}
+function cmp_writeTranscriptCourses(codes, boxId) {
+  const ta = document.getElementById(boxId === "courses2" ? "courses2" : "courses");
+  if (!ta) return 0;
+  const cur = (ta.value || "").split(/[\n,，;；]+/).map(s => s.trim()).filter(Boolean);
+  const seen = new Set(cur.map(c => cmp_flatCourseCode(c)));
+  let added = 0;
+  for (const code of (codes || [])) {
+    const k = cmp_flatCourseCode(code);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    cur.push(code);
+    added++;
+  }
+  ta.value = cur.join("\n");
+  if (document.getElementById("courseCount")) cmp_countCourses();
+  return added;
+}
+function cmp_confirmTranscriptPaste() {
+  const selected = CMP_TRANSCRIPT_MATCHES.filter(m => m.checked).map(m => m.code);
+  const msg = document.getElementById("transcriptMsg");
+  if (!selected.length) {
+    if (msg) msg.textContent = cmp_transcriptText("transcript_pick", "Select at least one course.");
+    return 0;
+  }
+  const added = cmp_writeTranscriptCourses(selected, CMP_COURSE_BOX);
+  const ta = document.getElementById("transcriptText");
+  if (ta) ta.value = "";
+  if (msg) msg.textContent = cmp_transcriptText("transcript_added", `Added ${selected.length} course(s).`, { n: selected.length });
+  if (typeof window !== "undefined" && window.tosCount) tosCount("transcript-paste-used");
+  return added;
+}
+
 /* 课程实时识别计数（两个框各计各的） */
 function cmp_countCourses() {
   const countBox = (id) => document.getElementById(id).value
