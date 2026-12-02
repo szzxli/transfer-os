@@ -1,5 +1,5 @@
 /* Transfer OS service worker — offline-first cache for the static app shell */
-const CACHE = 'transfer-os-v48';
+const CACHE = 'transfer-os-v49';
 const ASSETS = [
   './',
   './index.html',

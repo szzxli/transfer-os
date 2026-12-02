@@ -145,5 +145,61 @@ const restored = six.map(name => {
 });
 check(restored.every(Boolean), "all six restored campuses paint as selected");
 
+/* 非官方成绩单粘贴：本地解析、W/F/NP 默认不勾、去重、回填聚焦框、第二所索引 */
+nodes.courses = { value: "CS 1A", textContent: "" };
+nodes.courses2 = { value: "", textContent: "" };
+nodes.courseCount = { textContent: "" };
+nodes.courseCount2 = { textContent: "" };
+nodes.transcriptText = { value: "", focus() {} };
+nodes.transcriptMatches = { innerHTML: "" };
+nodes.transcriptMsg = { textContent: "" };
+nodes.courseSearch = { value: "", placeholder: "" };
+const gcEvents = [];
+ctx.tosCount = name => gcEvents.push(name);
+ctx.t = key => key;
+const idx1 = [
+  { code: "MATH 1A", title: "Calculus I" },
+  { code: "ENGL 1A", title: "Composition" },
+  { code: "CHEM 1A", title: "General Chemistry" },
+  { code: "PHYS 4A", title: "Physics" },
+  { code: "CS 1A", title: "Intro CS" },
+];
+const sample = [
+  "MATH 1A Calculus I 5.00 A",
+  "ENGL 1A Composition 4.00 W",
+  "CHEM 1A General Chemistry 5.00 F",
+  "PHYS 4A Physics 4.00 NP",
+  "CS 1A Intro CS 4.00 B",
+  "MATH1A Calculus I 5.00 A",
+  "XYZ 9 Unknown 3.00 A",
+].join("\n");
+const parsed = ctx.cmp_parseTranscript(sample, idx1);
+check(parsed.length === 5, "transcript parse dedupes MATH 1A and ignores unknown codes");
+const byCode = Object.fromEntries(parsed.map(m => [m.code, m]));
+check(byCode["MATH 1A"].checked === true && byCode["CS 1A"].checked === true,
+  "passing grades default checked");
+check(byCode["ENGL 1A"].checked === false && byCode["CHEM 1A"].checked === false && byCode["PHYS 4A"].checked === false,
+  "W, F and NP default unchecked");
+ctx.cmp_renderTranscriptMatches(parsed);
+check(nodes.transcriptMatches.innerHTML.includes('data-i="0" checked') &&
+  nodes.transcriptMatches.innerHTML.includes("ENGL 1A"),
+  "checkbox list renders matched codes with checked state");
+ctx.cmp_setCourseBox("courses");
+ctx.cmp_confirmTranscriptPaste();
+check(nodes.courses.value === "CS 1A\nMATH 1A", "confirm writes checked codes to the focused box without duplicates");
+check(nodes.transcriptText.value === "", "pasted text is cleared after confirm");
+check(gcEvents.join(",") === "transcript-paste-used", "confirm fires only the fixed transcript-paste-used event");
+
+const idx2 = [{ code: "BIO 1A", title: "Biology" }, { code: "CHEM 1A", title: "General Chemistry" }];
+const parsed2 = ctx.cmp_parseTranscript("BIO 1A Biology 4.00 A\nMATH 1A Calculus I 5.00 A\nCHEM 1A Chemistry 5.00 W", idx2);
+check(parsed2.length === 2 && parsed2[0].code === "BIO 1A",
+  "second-college index only matches its own codes");
+ctx.cmp_setCourseBox("courses2");
+ctx.cmp_renderTranscriptMatches(parsed2);
+ctx.cmp_confirmTranscriptPaste();
+check(nodes.courses2.value === "BIO 1A", "confirm writes to courses2 when it is the focused box");
+ctx.cmp_renderTranscriptMatches(ctx.cmp_parseTranscript("nothing here", idx1));
+check(nodes.transcriptMsg.textContent.length > 0, "no matches shows an inline message instead of failing silently");
+
 console.log(pass + "/" + (pass + fail));
 if (fail) process.exit(1);

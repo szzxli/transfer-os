@@ -12,7 +12,7 @@
     if (s.getItem('skipgc') === 't') skip = true;
   } catch (e) {}
   w.tosGcSkip = skip;
-  var EVENTS = { 'tool-open': 1, 'compare-run': 1, 'plan-save': 1, 'return-next-day': 1 };
+  var EVENTS = { 'tool-open': 1, 'compare-run': 1, 'plan-save': 1, 'return-next-day': 1, 'transcript-paste-used': 1 };
   w.tosCount = function (name) {
     try {
       if (skip || !EVENTS[name]) return;
