@@ -149,8 +149,106 @@ function cmp_savePlan() {
   const plans = cmp_getPlans();
   plans.unshift({ id: Date.now(), name, ts: Date.now(), data: cmp_planData() });
   cmp_setPlans(plans);
+  if (window.tosCount) tosCount("plan-save");
   nameEl.value = "";
   cmp_renderPlans();
+}
+/* 规划链接：复用 transferos-China plan-share.js 编码（不含 GPA/姓名）。
+   学院与目标校区走 query，专业与课程走 #plan= 载荷。 */
+function cmp_sharePlanFromData(d) {
+  const courses = String(d.courses || "").split(/[\n,，;；]+/).map(s => s.trim()).filter(Boolean)
+    .map(code => ({ code, title: "", units: 3 }));
+  return {
+    uc: (d.targets || [])[0] || "UC",
+    major: d.major_query || "",
+    pace: "2yr",
+    terms: [{ name: "Fall", courses }],
+  };
+}
+function cmp_planLinkUrl(d) {
+  if (!window.PlanShare) return null;
+  const encoded = PlanShare.encodePlan(cmp_sharePlanFromData(d));
+  if (!encoded) return null;
+  const url = new URL(location.href);
+  url.search = "";
+  url.searchParams.set("ref", "plan-link");
+  if (d.cc_name) url.searchParams.set("cc_name", d.cc_name);
+  if ((d.targets || []).length) url.searchParams.set("targets", d.targets.join(","));
+  url.hash = "plan=" + encoded;
+  return url.toString();
+}
+function cmp_copyPlanLink() {
+  const url = cmp_planLinkUrl(cmp_planData());
+  const slot = document.getElementById("planLinkSlot");
+  if (!url || !slot) return;
+  const done = ok => {
+    slot.innerHTML = `<div class="field" style="margin-top:8px"><input type="text" readonly id="planLinkText" value="${cmp_escape(url)}"></div>`
+      + `<div class="hint">${cmp_escape(t(ok ? "link_copied" : "link_copy_fail"))}</div>`;
+    const input = document.getElementById("planLinkText");
+    if (input) { input.focus(); input.select(); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => done(true), () => done(false));
+  } else done(false);
+}
+function cmp_applySharedPlan(incoming) {
+  CMP_SAVED = Object.assign(CMP_SAVED || {}, {
+    cc_name: incoming.cc_name, major_query: incoming.major_query,
+    targets: incoming.targets, courses: incoming.courses,
+  });
+  try { localStorage.setItem(LS_KEY, JSON.stringify(CMP_SAVED)); } catch (e) { /* 忽略 */ }
+  const cc = document.getElementById("cc");
+  if (incoming.cc_name) {
+    cmp_applySelect(cc, incoming.cc_name);
+    if ((cc.value || "") === incoming.cc_name) cmp_noteChoice(cc);
+  }
+  document.getElementById("major").value = incoming.major_query || "";
+  document.getElementById("courses").value = incoming.courses || "";
+  cmp_renderMajors();
+  cmp_showStep(2);
+  cmp_countCourses();
+}
+function cmp_handlePlanLink() {
+  if (!window.PlanShare || (location.hash || "").indexOf("#plan=") !== 0) return;
+  const shared = PlanShare.parseShareUrl(location.href);
+  if (!shared) return;
+  const qs = new URLSearchParams(location.search);
+  const incoming = {
+    cc_name: qs.get("cc_name") || "",
+    major_query: shared.major,
+    targets: (qs.get("targets") || shared.uc || "").split(",").map(s => s.trim()).filter(Boolean),
+    courses: shared.terms.flatMap(term => term.courses.map(c => c.code)).join("\n"),
+  };
+  const existing = (CMP_SAVED && CMP_SAVED.cc_name)
+    ? cmp_sharePlanFromData({ cc_name: CMP_SAVED.cc_name, major_query: CMP_SAVED.major_query, targets: CMP_SAVED.targets, courses: CMP_SAVED.courses })
+    : null;
+  const action = PlanShare.decideShareAction(existing, cmp_sharePlanFromData(incoming));
+  const clear = () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} };
+  if (action === "apply" || action === "same") { cmp_applySharedPlan(incoming); clear(); return; }
+  const slot = document.getElementById("planLinkSlot");
+  if (!slot) return;
+  slot.innerHTML = `<div class="alert" style="margin-top:8px">${cmp_escape(t("plan_link_replace_q"))}`
+    + `<div class="btn-row" style="margin-top:8px"><button type="button" class="btn sm" id="planLinkReplace">${cmp_escape(t("plan_link_replace"))}</button>`
+    + `<button type="button" class="btn ghost sm" id="planLinkKeep">${cmp_escape(t("plan_link_keep"))}</button></div></div>`;
+  document.getElementById("planLinkReplace").addEventListener("click", () => { cmp_applySharedPlan(incoming); slot.innerHTML = ""; clear(); });
+  document.getElementById("planLinkKeep").addEventListener("click", () => { slot.innerHTML = `<div class="hint">${cmp_escape(t("plan_link_kept"))}</div>`; clear(); });
+}
+function cmp_printCounselor() {
+  const d = cmp_planData();
+  const sheet = document.getElementById("printSheet");
+  if (!sheet) return;
+  const url = cmp_planLinkUrl(d) || "";
+  const courses = String(d.courses || "").split(/[\n,，;；]+/).map(s => s.trim()).filter(Boolean);
+  sheet.innerHTML = `<h1>${cmp_escape(t("print_title"))}</h1>`
+    + `<p><b>${cmp_escape(t("print_college"))}:</b> ${cmp_escape(d.cc_name || "")}</p>`
+    + `<p><b>${cmp_escape(t("print_major"))}:</b> ${cmp_escape(d.major_query || "")}</p>`
+    + `<p><b>${cmp_escape(t("print_targets"))}:</b> ${cmp_escape((d.targets || []).join(", "))}</p>`
+    + `<p><b>${cmp_escape(t("print_courses"))}:</b></p><ul>`
+    + courses.map(c => `<li>${cmp_escape(c)}</li>`).join("") + `</ul>`
+    + `<p class="print-foot">${cmp_escape(t("print_footer"))}<br>${cmp_escape(url)}</p>`;
+  sheet.hidden = false;
+  window.print();
+  sheet.hidden = true;
 }
 function cmp_loadPlan(id) {
   const p = cmp_getPlans().find(x => x.id === id);
@@ -410,6 +508,14 @@ function cmp_init() {
       if (Array.isArray(ho.targets) && ho.targets.length) CMP_SAVED.targets = ho.targets;
     }
   } catch (e) { /* 忽略 */ }
+  /* URL 参数（ucplan 等外站带入）：cc_name / major_query / targets，优先于本机保存 */
+  try {
+    const qs = new URLSearchParams(location.search);
+    const qCc = qs.get("cc_name"), qMajor = qs.get("major_query"), qTg = qs.get("targets");
+    if (qCc) CMP_SAVED.cc_name = qCc;
+    if (qMajor) CMP_SAVED.major_query = qMajor;
+    if (qTg) CMP_SAVED.targets = qTg.split(",").map(s => s.trim()).filter(Boolean);
+  } catch (e) { /* 忽略 */ }
   if (CMP_SAVED.cc_name) {
     cmp_applySelect(cc, CMP_SAVED.cc_name);
     if ((cc.value || "") === CMP_SAVED.cc_name) cmp_noteChoice(cc);
@@ -464,6 +570,7 @@ function cmp_init() {
       }
     });
   }
+  cmp_handlePlanLink();
   /* 首页断点恢复 / Demo 一键直达：带 autorun 参数自动跑一次对比 */
   try {
     if (new URLSearchParams(location.search).get("autorun") === "1"
@@ -745,6 +852,7 @@ function cmp_run() {
     box.innerHTML = `<div class="alert">${cmp_escape(t("alert_no_targets"))}</div>`;
     return;
   }
+  if (window.tosCount) tosCount("compare-run");
   btn.disabled = true;
   box.innerHTML = skelHTML();
   _cmpExcluded = new Set();
