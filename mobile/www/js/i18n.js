@@ -1080,6 +1080,11 @@ function t(key, params) {
   return (typeof v === "function") ? v(params || {}) : v;
 }
 
+/* 标点辅助：供旧版页面脚本调用 */
+function t_sep() { return t("verdict_list_sep"); }
+function t_semi() { return t("verdict_sep2"); }
+function t_colon() { return APP_LANG === "zh" ? "：" : ": "; }
+
 function setLang(l) {
   if (!I18N[l]) l = "zh";
   APP_LANG = l;
