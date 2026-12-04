@@ -3,7 +3,7 @@ program: TAG
 academic_year: 2026-27
 admission_cycle: Fall 2027
 source: https://admissions.ucsc.edu/transfer-admission-guarantee-tag
-verified_date: 2026-11-15
+verified_date: 2026-12-04
 requirements:
   min_gpa:
     all_majors: 3.0
@@ -29,8 +29,9 @@ requirements:
   enrollment_rules:
     - the last school attended prior to transfer must be a California community college
   tag_window: September 1-30
-  uc_application_deadline: November 30
+  uc_application_deadline: November 30, 2026; fall 2027 transfer filing extended to January 10, 2027
   tag_major_must_match_uc_app_major: unknown
   notes:
+    - "For fall 2027, UC Santa Cruz extended the transfer UC Application filing deadline to January 10, 2027; the standard filing deadline remains November 30, 2026. Sources: https://admissions.ucsc.edu/posts/dates-deadlines and https://admissions.ucsc.edu/transfer-admission-guarantee-tag (fetched 2026-12-04)."
     - "Computer Science (B.A., B.S., Computer Game Design), Computer Engineering and Electrical Engineering are SCREENING majors: TAG is open (no excluded majors), but the major selection criteria in the UCSC General Catalog must be met in addition to the 3.0 GPA. Source: https://admissions.ucsc.edu/transfer-admission-guarantee-tag (fetched 2026-11-15) and the UC 2027-28 TAG matrix. This replaces an earlier 'conflicting sources' note about CS."
     - Choice of major is not guaranteed through TAG unless the major is listed under the TAG Major Preparation Selection Criteria.
