@@ -12,10 +12,6 @@ zh: {
 app_tag_sub: "加州大学转学保证计划 · 规则引擎判定，仅供参考",
 app_cmp_sub: "同一批课，在不同 UC 认可程度一目了然 · ASSIST 公开协议数据",
 title_compare: "Transfer OS · 课程对比",
-title_tag: "Transfer OS · TAG 检查",
-title_validate: "Transfer OS · 计划校验",
-title_home: "Transfer OS",
-
 nav_tag: "TAG 检查", nav_compare: "课程对比",
 nav_home: "首页",
 app_home_sub: "加州社区大学转 UC 工具箱",
@@ -113,19 +109,6 @@ f_targets: "目标学校", f_targets_opt: "(可多选，点击切换)",
 f_major2: "专业",
 f_major2_hint: "已覆盖 CS、经济、生物、心理等专业；更多专业陆续加入。",
 f_courses: "已修 / 计划修课程", f_courses_opt: "(每行一门，如 CS A250)",
-transcript_paste_link: "从非官方成绩单粘贴",
-transcript_paste_label: "粘贴非官方成绩单文字",
-transcript_paste_ph: "MATH 1A Calculus I 5.00 A",
-transcript_find: "找出课程",
-transcript_confirm: "加入勾选课程",
-transcript_none: "没有匹配到这所学校的课程代码，请检查粘贴内容或先选对学校。",
-transcript_pick: "请至少勾选一门课。",
-transcript_added: p => `已加入 ${p.n} 门课。`,
-  f_cc2: "第二所社区学院（可选）", f_cc2_none: "不选第二所",
-  f_cc2_hint: "去别的学校补本校没开的课时再选；不选也可以用",
-  f_courses2: "已修 / 计划修课程（第二所）", cc2_remove: "移除第二所",
-  need_at: p => `可在 ${p.ccs} 修`,
-  val_cc2_note: "提示：目前只按一所学校校验，第二所学校以后单独一期再做。",
 ph_major2: "如 computer science",
 ph_courses: "CS A250\nMATH A180\nENGL A100",
 btn_compare: "生成对比矩阵",
@@ -162,8 +145,8 @@ watch_yt: "在 YouTube 上观看",
 faq_title: "❓ 常见问题",
 faq_q1: "数据从哪里来？准吗？",
 faq_a1: "全部来自 ASSIST 公开的转学协议（5,346 份）。我们只是把跨校对比自动化了，最终选课请以 assist.org 为准。",
-faq_q2: "为什么 UCLA 显示的是 2025-2026 年协议？",
-faq_a2: "UCLA 还没发布 2026-2027 版协议（每年都比 UCB、UCSD 晚）。我们用的是最新可用版本，卡片上标了年份，UCLA 发布后会自动更新。",
+faq_q2: "协议是哪一年的？",
+faq_a2: "除 UC Davis 部分专业仍为 2025-2026 版外，六校协议均为 2026-2027 版，卡片上标了年份。ASSIST 发布新一学年协议后，我们会更新数据。",
 faq_q3: "录取概率是预测吗？",
 faq_a3: "不是。只是基于 UCLA 官方 Transfer Profile（录取率、GPA 区间、是否 impacted）的参考分档。UCSD 和 UCB 不公布分专业数据，我们宁可显示“无数据”也不编。",
 faq_q4: "TAG 真的保录吗？",
@@ -206,11 +189,6 @@ ch_f_trend_down: p => `申请人数同比 ${p.p}%（竞争放缓）`,
 ch_f_trend_flat: p => `申请人数同比 ${p.p}%`,
 tag_strip_title: "🛡️ TAG 保底一致性",
 tag_strip_tip: "TAG 保录六校（Davis、Irvine、Merced、Riverside、Santa Barbara、Santa Cruz）的 GPA 门槛与你的 GPA 对照；注意：这六校与你上面选的对比目标是两组不同的学校。专业排除名单为关键词匹配，请以官网为准",
-tag_not_excluded: "未列入排除名单",
-tag_enter_gpa: "填入你的 GPA 才能和门槛比对。",
-"tagcs_uc-merced": "计算机科学属于 Engineering 学院：TAG 开放（所有专业均可 TAG），GPA 门槛 3.0，另需完成该专业的先修课。来源：UC 2027-28 TAG matrix。",
-"tagcs_uc-riverside": "计算机科学属于 Bourns Engineering：TAG 开放，GPA 门槛 3.6，且需完成专业预备课（成绩 C 以上）。来源：UC 2027-28 TAG matrix。",
-"tagcs_uc-santa-cruz": "计算机科学（B.A./B.S.）是 UCSC 的筛选专业：TAG 开放（没有被排除的专业），GPA 3.0，另须满足该专业的选拔标准。来源：UC 2027-28 TAG matrix 与 UCSC TAG 页面。",
 tag_no: "不可TAG",
 tag_excluded_note: "该专业在排除名单中",
 tag_partial_note: "部分学院/专业达标",
@@ -247,27 +225,12 @@ btn_handoff: "去对比页分析 →",
 plans_title: "📁 我的规划",
 ph_plan_name: "给这套方案起个名…",
 btn_save_plan: "保存",
-btn_print_counselor: "打印给辅导员",
-btn_copy_link: "复制规划链接",
-link_copied: "链接已复制，不含 GPA。",
-link_copy_fail: "自动复制失败，请长按链接手动复制。",
-plan_link_replace_q: "用链接里的规划替换本机规划？",
-plan_link_replace: "替换本机规划",
-plan_link_keep: "保留本机规划",
-plan_link_kept: "已保留本机规划。",
-print_title: "转学规划摘要",
-print_college: "社区学院",
-print_major: "专业",
-print_targets: "目标校区",
-print_courses: "已修/计划课程",
-print_footer: "由 Transfer-OS 生成 · ucplan.org",
-
 plan_untitled: "未命名规划",
 plan_load: "载入",
 plan_del: "删除",
 plans_empty: "还没有保存的规划，填好表单后点保存",
 scope_title: "数据覆盖说明",
-scope_body: "课程映射：50 所社区大学 × 6 所 UC（Berkeley / UCLA / San Diego / Davis / Irvine / Santa Cruz），共 108 个 UC 专业；数据来自 ASSIST 公开 articulation 协议，完整名单见 ucplan.org/coverage。数据年份：UCB、UCSD、UCSC 为 2026-2027 学年；UCD 为 2025-2026 学年；UCLA 和 UCI 两个学年都有（UCLA 的 2026-2027 目前覆盖 50 所中的 30 所），年份标在每张结果卡片上。录取参考：UCLA 官方 Transfer Profile（Fall 2025，列出 UCLA 的 133 个专业）——这是另一份参考数据，不是本工具覆盖的专业数。TAG 规则：六校，2026-27 申请季。更新于 2026-10-17；仅供规划参考，请以官网为准。",
+scope_body: "课程映射：50 所社区大学 × 6 所 UC（Berkeley / UCLA / San Diego / Davis / Irvine / Santa Cruz；ASSIST 公开 articulation 协议；UCB、UCSD、UCSC、UCLA、UCI 为 2026-2027 学年，UCD 部分专业仍为 2025-2026 学年，卡片上有标注）。录取参考：UCLA 官方 Transfer Profile（Fall 2025，133 个专业；含 Fall 2024 申请趋势）。TAG 规则：TAG 保录六校 2026-27 申请季官方要求。数据更新：2026-12-03；仅供规划参考，以学校官网为准。",
 no_report_for_cc: "该 CC 暂无已抓取的协议数据",
 /* ---------- TAG 结果 ---------- */
 sec_checks: "逐项检查", sec_risks: "风险提示", sec_keydates: "关键时间",
@@ -396,9 +359,6 @@ en: {
 app_tag_sub: "UC Transfer Admission Guarantee · rule-engine based, for reference only",
 app_cmp_sub: "See how the same courses count at different UCs · public ASSIST data",
 title_compare: "Transfer OS · Course Comparison",
-title_tag: "Transfer OS · TAG Check",
-title_validate: "Transfer OS · Plan Validator",
-title_home: "Transfer OS",
 nav_tag: "TAG Check", nav_compare: "Compare",
 nav_home: "Home",
 app_home_sub: "CCC-to-UC transfer toolkit",
@@ -496,19 +456,6 @@ f_targets: "Target campuses", f_targets_opt: "(multi-select, tap to toggle)",
 f_major2: "Major",
 f_major2_hint: "Coverage includes CS, economics, biology, psychology and more; additional majors coming.",
 f_courses: "Completed / planned courses", f_courses_opt: "(one per line, e.g. CS A250)",
-transcript_paste_link: "Paste from your unofficial transcript",
-transcript_paste_label: "Paste unofficial transcript text",
-transcript_paste_ph: "MATH 1A Calculus I 5.00 A",
-transcript_find: "Find courses",
-transcript_confirm: "Add selected courses",
-transcript_none: "No course codes matched this college. Check the pasted text or the selected college.",
-transcript_pick: "Select at least one course.",
-transcript_added: p => `Added ${p.n} course(s).`,
-  f_cc2: "Second community college (optional)", f_cc2_none: "No second college",
-  f_cc2_hint: "Pick this only if you take classes at another college to cover what your home college doesn't offer",
-  f_courses2: "Completed / planned courses (second college)", cc2_remove: "Remove second college",
-  need_at: p => `Offered at ${p.ccs}`,
-  val_cc2_note: "Note: validation currently covers one college only; support for a second college will come in a later update.",
 ph_major2: "e.g. computer science",
 ph_courses: "CS A250\nMATH A180\nENGL A100",
 btn_compare: "Generate Comparison",
@@ -545,8 +492,8 @@ watch_yt: "Watch on YouTube",
 faq_title: "❓ FAQ",
 faq_q1: "Where does the data come from? Is it accurate?",
 faq_a1: "All from public ASSIST articulation agreements (5,346 of them). We just automate the cross-campus comparison — always confirm your final course plan on assist.org.",
-faq_q2: "Why does UCLA show 2025-2026 agreements?",
-faq_a2: "UCLA hasn't published its 2026-2027 agreements yet (every year it's later than UCB and UCSD). We use the latest available version, each card is labeled with its year, and it updates automatically once UCLA publishes.",
+faq_q2: "Which year's agreements are these?",
+faq_a2: "All six UCs use 2026-2027 agreements except some UC Davis majors still on the 2025-2026 edition; each card is labeled with its year. We update the data when ASSIST publishes a new academic year's agreements.",
 faq_q3: "Is the admit chance a prediction?",
 faq_a3: "No. It's a reference tier based on UCLA's official Transfer Profile (admit rate, GPA range, impacted status). UCSD and UCB don't publish per-major data, so we'd rather show “no data” than make something up.",
 faq_q4: "Does TAG really guarantee admission?",
@@ -589,11 +536,6 @@ ch_f_trend_down: p => `applicants ${p.p}% YoY (less competitive)`,
 ch_f_trend_flat: p => `applicants ${p.p}% YoY`,
 tag_strip_title: "🛡️ TAG backup check",
 tag_strip_tip: "GPA thresholds at the six TAG campuses (Davis, Irvine, Merced, Riverside, Santa Barbara, Santa Cruz) vs your GPA. Note: these six TAG campuses are a different set from the comparison targets you picked above. Major-exclusion matching is keyword-based — verify on official pages",
-tag_not_excluded: "Not on excluded list",
-tag_enter_gpa: "Enter your GPA to compare with the threshold.",
-"tagcs_uc-merced": "Computer Science is in the School of Engineering: TAG is open (all majors are open), minimum GPA 3.0, plus the major's prerequisite courses. Source: UC 2027-28 TAG matrix.",
-"tagcs_uc-riverside": "Computer Science is in Bourns Engineering: TAG is open, minimum GPA 3.6, and major-preparation courses (grade C or better) are required. Source: UC 2027-28 TAG matrix.",
-"tagcs_uc-santa-cruz": "Computer Science (B.A./B.S.) is a UCSC screening major: TAG is open (no excluded majors), GPA 3.0, plus the major's selection criteria. Source: UC 2027-28 TAG matrix and the UCSC TAG page.",
 tag_no: "No TAG",
 tag_excluded_note: "major on the exclusion list",
 tag_partial_note: "meets some colleges/majors",
@@ -630,27 +572,12 @@ btn_handoff: "Analyze in Compare →",
 plans_title: "📁 My plans",
 ph_plan_name: "Name this plan…",
 btn_save_plan: "Save",
-btn_print_counselor: "Print for counselor",
-btn_copy_link: "Copy plan link",
-link_copied: "Link copied. It does not include GPA.",
-link_copy_fail: "Copy failed. Long-press the link to copy it manually.",
-plan_link_replace_q: "Replace your saved plan with the plan in this link?",
-plan_link_replace: "Replace my plan",
-plan_link_keep: "Keep my plan",
-plan_link_kept: "Kept your saved plan.",
-print_title: "Transfer plan summary",
-print_college: "Community college",
-print_major: "Major",
-print_targets: "Target campuses",
-print_courses: "Courses taken / planned",
-print_footer: "Generated by Transfer-OS · ucplan.org",
-
 plan_untitled: "Untitled plan",
 plan_load: "Load",
 plan_del: "Delete",
 plans_empty: "No saved plans yet — fill the form and hit Save",
 scope_title: "Data coverage",
-scope_body: "Course mappings: 50 community colleges × 6 UCs (Berkeley / UCLA / San Diego / Davis / Irvine / Santa Cruz), 108 UC majors in total, from public ASSIST articulation agreements. Full lists: ucplan.org/coverage. Data years: UC Berkeley, UC San Diego and UC Santa Cruz are 2026-2027; UC Davis is 2025-2026; UCLA and UC Irvine have both years (UCLA 2026-2027 covers 30 of the 50 colleges so far), and the year is shown on every result card. Admit reference: UCLA official Transfer Profile (Fall 2025), which lists 133 UCLA majors — a separate reference, not a count of the majors covered here. TAG rules: six campuses, 2026-27 cycle. Updated 2026-10-17; for planning reference only — verify on official sites.",
+scope_body: "Course mappings: 50 community colleges × 6 UCs (Berkeley / UCLA / San Diego / Davis / Irvine / Santa Cruz; public ASSIST articulation agreements; 2026-2027 for UCB/UCSD/UCSC/UCLA/UCI; some UC Davis majors remain 2025-2026, as labeled per card). Admit reference: UCLA official Transfer Profile (Fall 2025, 133 majors; with Fall 2024 applicant trend). TAG rules: six campuses, 2026-27 cycle. Updated 2026-12-03; for planning reference only — verify on official sites.",
 no_report_for_cc: "No agreement data fetched for this college yet",
 /* ---------- TAG 结果 ---------- */
 sec_checks: "Requirement Checks", sec_risks: "Risk Warnings", sec_keydates: "Key Dates",
@@ -779,9 +706,6 @@ es: {
 app_tag_sub: "Garantía de admisión por transferencia de UC · evaluado por motor de reglas, solo de referencia",
 app_cmp_sub: "Ve cómo cuentan los mismos cursos en distintas UC · datos públicos de ASSIST",
 title_compare: "Transfer OS · Comparación de cursos",
-title_tag: "Transfer OS · Verificación TAG",
-title_validate: "Transfer OS · Validador de plan",
-title_home: "Transfer OS",
 nav_tag: "Verificar TAG", nav_compare: "Comparar",
 nav_home: "Inicio",
 app_home_sub: "Kit de transferencia CCC → UC",
@@ -879,19 +803,6 @@ f_targets: "Universidades de destino", f_targets_opt: "(selección múltiple, to
 f_major2: "Carrera",
 f_major2_hint: "Cobertura incluye CS, economía, biología, psicología y más; más carreras próximamente.",
 f_courses: "Cursos completados / planeados", f_courses_opt: "(uno por línea, p. ej. CS A250)",
-transcript_paste_link: "Pegar desde tu expediente no oficial",
-transcript_paste_label: "Pega el texto del expediente no oficial",
-transcript_paste_ph: "MATH 1A Calculus I 5.00 A",
-transcript_find: "Buscar cursos",
-transcript_confirm: "Añadir cursos seleccionados",
-transcript_none: "No se encontraron códigos de este colegio. Revisa el texto pegado o el colegio elegido.",
-transcript_pick: "Selecciona al menos un curso.",
-transcript_added: p => `Se añadieron ${p.n} curso(s).`,
-  f_cc2: "Segundo colegio comunitario (opcional)", f_cc2_none: "Sin segundo colegio",
-  f_cc2_hint: "Elige esto solo si tomas cursos en otro colegio para cubrir lo que tu colegio no ofrece",
-  f_courses2: "Cursos completados / planeados (segundo colegio)", cc2_remove: "Quitar segundo colegio",
-  need_at: p => `Se ofrece en ${p.ccs}`,
-  val_cc2_note: "Nota: la validación cubre un solo colegio por ahora; el segundo colegio se añadirá en una actualización posterior.",
 ph_major2: "p. ej. computer science",
 ph_courses: "CS A250\nMATH A180\nENGL A100",
 btn_compare: "Generar comparación",
@@ -928,8 +839,8 @@ watch_yt: "Ver en YouTube",
 faq_title: "❓ Preguntas frecuentes",
 faq_q1: "¿De dónde vienen los datos? ¿Son precisos?",
 faq_a1: "Todos de los convenios públicos de articulación de ASSIST (5.346). Solo automatizamos la comparación entre universidades — confirma tu plan final en assist.org.",
-faq_q2: "¿Por qué UCLA muestra convenios 2025-2026?",
-faq_a2: "UCLA aún no publica sus convenios 2026-2027 (cada año es más tarde que UCB y UCSD). Usamos la versión más reciente disponible, cada tarjeta indica su año y se actualiza automáticamente cuando UCLA publique.",
+faq_q2: "¿De qué año son los convenios?",
+faq_a2: "Las seis UC usan convenios 2026-2027, excepto algunas carreras de UC Davis que siguen en la edición 2025-2026; cada tarjeta indica su año. Actualizamos los datos cuando ASSIST publica los convenios de un nuevo año académico.",
 faq_q3: "¿La probabilidad de admisión es una predicción?",
 faq_a3: "No. Es un nivel de referencia basado en el Transfer Profile oficial de UCLA (tasa de admisión, rango de GPA, carrera impacted). UCSD y UCB no publican datos por carrera, así que preferimos mostrar «sin datos» antes que inventar.",
 faq_q4: "¿TAG realmente garantiza la admisión?",
@@ -972,11 +883,6 @@ ch_f_trend_down: p => `solicitantes ${p.p}% interanual (menos competencia)`,
 ch_f_trend_flat: p => `solicitantes ${p.p}% interanual`,
 tag_strip_title: "🛡️ Verificación TAG",
 tag_strip_tip: "Umbrales de GPA de los seis campus TAG (Davis, Irvine, Merced, Riverside, Santa Barbara, Santa Cruz) frente a tu GPA. Nota: estos seis campus TAG son un conjunto distinto de los destinos de comparación elegidos arriba. La exclusión de carreras es por palabras clave — verifícala en las páginas oficiales",
-tag_not_excluded: "No está en la lista de excluidas",
-tag_enter_gpa: "Ingresa tu GPA para compararlo con el umbral.",
-"tagcs_uc-merced": "Ciencias de la Computación está en la School of Engineering: el TAG está abierto (todas las carreras), GPA mínimo 3.0, más los cursos prerrequisito de la carrera. Fuente: matriz TAG 2027-28 de UC.",
-"tagcs_uc-riverside": "Ciencias de la Computación está en Bourns Engineering: el TAG está abierto, GPA mínimo 3.6 y se exigen cursos de preparación de la carrera (nota C o mejor). Fuente: matriz TAG 2027-28 de UC.",
-"tagcs_uc-santa-cruz": "Ciencias de la Computación (B.A./B.S.) es una carrera con selección en UCSC: el TAG está abierto (sin carreras excluidas), GPA 3.0, más los criterios de selección de la carrera. Fuente: matriz TAG 2027-28 de UC y la página TAG de UCSC.",
 tag_no: "Sin TAG",
 tag_excluded_note: "carrera en la lista de exclusión",
 tag_partial_note: "cumple en algunas facultades/carreras",
@@ -1018,7 +924,7 @@ plan_load: "Cargar",
 plan_del: "Eliminar",
 plans_empty: "Aún no hay planes guardados — completa el formulario y pulsa Guardar",
 scope_title: "Cobertura de datos",
-scope_body: "Mapeos de cursos: 50 community colleges × 6 UC (Berkeley / UCLA / San Diego / Davis / Irvine / Santa Cruz), 108 carreras de UC en total, a partir de los convenios públicos de ASSIST. Listas completas: ucplan.org/coverage. Años de los datos: UC Berkeley, UC San Diego y UC Santa Cruz son 2026-2027; UC Davis es 2025-2026; UCLA y UC Irvine tienen ambos años (el 2026-2027 de UCLA cubre por ahora 30 de los 50 colleges) y el año aparece en cada tarjeta de resultado. Referencia de admisión: Transfer Profile oficial de UCLA (otoño 2025), que enumera 133 carreras de UCLA — es otra referencia, no el número de carreras cubiertas aquí. Reglas TAG: seis campus, ciclo 2026-27. Actualizado 2026-10-17; solo como referencia de planificación — verifica en los sitios oficiales.",
+scope_body: "Mapeos de cursos: 50 universidades comunitarias × 6 UC (Berkeley / UCLA / San Diego / Davis / Irvine / Santa Cruz; convenios públicos ASSIST; 2026-2027 para UCB/UCSD/UCSC/UCLA/UCI; algunas carreras de UC Davis siguen en 2025-2026, según tarjeta). Referencia de admisión: Transfer Profile oficial de UCLA (Fall 2025, 133 carreras; con tendencia Fall 2024). Reglas TAG: seis universidades, ciclo 2026-27. Actualizado 2026-12-03; solo referencia — verifica en sitios oficiales.",
 no_report_for_cc: "Aún no hay convenios registrados para este colegio",
 /* ---------- TAG 结果 ---------- */
 sec_checks: "Revisión por requisitos", sec_risks: "Advertencias de riesgo", sec_keydates: "Fechas clave",
@@ -1143,7 +1049,7 @@ v_st_ok: "Transferible", v_st_denied: "Denegado", v_st_unknown: "Sin verificar",
 }
 };
 
-var APP_LANG = "en";
+var APP_LANG = "zh";
 var LANG_LABEL = { zh: "中文", en: "EN", es: "ES" };
 var HTML_LANG = { zh: "zh-CN", en: "en", es: "es" };
 
@@ -1175,11 +1081,11 @@ function t(key, params) {
 }
 
 function setLang(l) {
-  if (!I18N[l]) l = "en";
+  if (!I18N[l]) l = "zh";
   APP_LANG = l;
   try { localStorage.setItem("transferos_lang", l); } catch (e) {}
   if (typeof document !== "undefined") {
-    document.documentElement.lang = HTML_LANG[l] || "en";
+    document.documentElement.lang = HTML_LANG[l] || "zh-CN";
   }
   if (typeof applyI18n === "function") applyI18n();
 }
@@ -1216,35 +1122,22 @@ function i18n_check(requiredKeys) {
   return missing;
 }
 
-/* 首次访问的默认语言：已存的手动选择优先；否则按浏览器语言：
- * zh* → zh，es* → es，其余一律 en（英文兜底，不再默认中文）。 */
-function detectLang(navLang) {
-  var nav = String(navLang || "").toLowerCase();
-  if (nav.indexOf("zh") === 0) return "zh";
-  if (nav.indexOf("es") === 0) return "es";
-  return "en";
-}
-
 function initLang() {
   var l = "";
   try { l = localStorage.getItem("transferos_lang") || ""; } catch (e) {}
-  if (!I18N[l]) {
+  if (!l) {
+    /* 首次访问：按浏览器语言默认。旧逻辑永远默认中文，英文用户首屏是中文、
+     * 必须手动点 EN 才切英文。存过的偏好优先，不覆盖。 */
     var nav = "";
-    try {
-      nav = (navigator.languages && navigator.languages[0]) || navigator.language || navigator.userLanguage || "";
-    } catch (e) {}
-    l = detectLang(nav);
+    try { nav = (navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    l = nav.indexOf("es") === 0 ? "es" : nav.indexOf("en") === 0 ? "en" : "zh";
   }
+  if (!I18N[l]) l = "zh";
   APP_LANG = l;
   if (typeof document !== "undefined") {
-    document.documentElement.lang = HTML_LANG[l] || "en";
+    document.documentElement.lang = HTML_LANG[l] || "zh-CN";
   }
 }
-
-/* 列表 / 冒号 / 分号分隔符：中文用全角，其余语言用半角，避免英文界面混入中文标点 */
-function t_sep() { return APP_LANG === "zh" ? "、" : ", "; }
-function t_semi() { return APP_LANG === "zh" ? "；" : "; "; }
-function t_colon() { return APP_LANG === "zh" ? "：" : ": "; }
 
 /* Read an arriving ?ref= value from the URL only; it is never stored. */
 (function () {

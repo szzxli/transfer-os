@@ -67,6 +67,16 @@ def build_artic_data() -> list:
             "published": r.get("published_date", ""),
             "mappings": mappings,
         })
+    # 每份 (CC, 目标校, 专业) 只保留最新学年：同专业新旧混装会让
+    # 对比器先命中旧版（first-match），新数据反而用不上。新学年
+    # 尚未发布的专业保留旧版，卡片上标年份并给出旧版提醒。
+    latest = {}
+    for r in reports:
+        key = (r["cc"], r["target"], r["major"])
+        if r["year"] > latest.get(key, ""):
+            latest[key] = r["year"]
+    reports = [r for r in reports
+               if r["year"] == latest[(r["cc"], r["target"], r["major"])]]
     return reports
 
 
@@ -107,10 +117,12 @@ def write_artic_gz(out_dir: Path, artic: list, chunk_kb: int = 100) -> tuple:
             "// 自动生成：mobile/scripts/build-data.py，请勿手改。\n" + body,
             encoding="utf-8")
         names.append(f"artic-gz-{i}.js")
+    from datetime import date as _date
     (out_dir / "artic-boot.js").write_text(
         "/* Articulation 数据引导：解压 ARTIC_GZ(gzip+base64) -> ARTIC_DATA。\n"
         "   自动生成流程见 mobile/scripts/build-data.py。*/\n"
         "var ARTIC_DATA = [];\n"
+        f"var ARTIC_META = {{ fetched: \"{_date.today().isoformat()}\" }};\n"
         "var ARTIC_READY = (function () {\n"
         "  function fail(e) { try { console.error(\"[artic] data load failed\", e); } catch (_) {} }\n"
         "  try {\n"
