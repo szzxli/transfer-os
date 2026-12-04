@@ -12,6 +12,10 @@ zh: {
 app_tag_sub: "加州大学转学保证计划 · 规则引擎判定，仅供参考",
 app_cmp_sub: "同一批课，在不同 UC 认可程度一目了然 · ASSIST 公开协议数据",
 title_compare: "Transfer OS · 课程对比",
+title_tag: "Transfer OS · TAG 检查",
+title_validate: "Transfer OS · 计划校验",
+title_home: "Transfer OS",
+
 nav_tag: "TAG 检查", nav_compare: "课程对比",
 nav_home: "首页",
 app_home_sub: "加州社区大学转 UC 工具箱",
@@ -109,6 +113,19 @@ f_targets: "目标学校", f_targets_opt: "(可多选，点击切换)",
 f_major2: "专业",
 f_major2_hint: "已覆盖 CS、经济、生物、心理等专业；更多专业陆续加入。",
 f_courses: "已修 / 计划修课程", f_courses_opt: "(每行一门，如 CS A250)",
+transcript_paste_link: "从非官方成绩单粘贴",
+transcript_paste_label: "粘贴非官方成绩单文字",
+transcript_paste_ph: "MATH 1A Calculus I 5.00 A",
+transcript_find: "找出课程",
+transcript_confirm: "加入勾选课程",
+transcript_none: "没有匹配到这所学校的课程代码，请检查粘贴内容或先选对学校。",
+transcript_pick: "请至少勾选一门课。",
+transcript_added: p => `已加入 ${p.n} 门课。`,
+  f_cc2: "第二所社区学院（可选）", f_cc2_none: "不选第二所",
+  f_cc2_hint: "去别的学校补本校没开的课时再选；不选也可以用",
+  f_courses2: "已修 / 计划修课程（第二所）", cc2_remove: "移除第二所",
+  need_at: p => `可在 ${p.ccs} 修`,
+  val_cc2_note: "提示：目前只按一所学校校验，第二所学校以后单独一期再做。",
 ph_major2: "如 computer science",
 ph_courses: "CS A250\nMATH A180\nENGL A100",
 btn_compare: "生成对比矩阵",
@@ -189,6 +206,11 @@ ch_f_trend_down: p => `申请人数同比 ${p.p}%（竞争放缓）`,
 ch_f_trend_flat: p => `申请人数同比 ${p.p}%`,
 tag_strip_title: "🛡️ TAG 保底一致性",
 tag_strip_tip: "TAG 保录六校（Davis、Irvine、Merced、Riverside、Santa Barbara、Santa Cruz）的 GPA 门槛与你的 GPA 对照；注意：这六校与你上面选的对比目标是两组不同的学校。专业排除名单为关键词匹配，请以官网为准",
+tag_not_excluded: "未列入排除名单",
+tag_enter_gpa: "填入你的 GPA 才能和门槛比对。",
+"tagcs_uc-merced": "计算机科学属于 Engineering 学院：TAG 开放（所有专业均可 TAG），GPA 门槛 3.0，另需完成该专业的先修课。来源：UC 2027-28 TAG matrix。",
+"tagcs_uc-riverside": "计算机科学属于 Bourns Engineering：TAG 开放，GPA 门槛 3.6，且需完成专业预备课（成绩 C 以上）。来源：UC 2027-28 TAG matrix。",
+"tagcs_uc-santa-cruz": "计算机科学（B.A./B.S.）是 UCSC 的筛选专业：TAG 开放（没有被排除的专业），GPA 3.0，另须满足该专业的选拔标准。来源：UC 2027-28 TAG matrix 与 UCSC TAG 页面。",
 tag_no: "不可TAG",
 tag_excluded_note: "该专业在排除名单中",
 tag_partial_note: "部分学院/专业达标",
@@ -225,6 +247,21 @@ btn_handoff: "去对比页分析 →",
 plans_title: "📁 我的规划",
 ph_plan_name: "给这套方案起个名…",
 btn_save_plan: "保存",
+btn_print_counselor: "打印给辅导员",
+btn_copy_link: "复制规划链接",
+link_copied: "链接已复制，不含 GPA。",
+link_copy_fail: "自动复制失败，请长按链接手动复制。",
+plan_link_replace_q: "用链接里的规划替换本机规划？",
+plan_link_replace: "替换本机规划",
+plan_link_keep: "保留本机规划",
+plan_link_kept: "已保留本机规划。",
+print_title: "转学规划摘要",
+print_college: "社区学院",
+print_major: "专业",
+print_targets: "目标校区",
+print_courses: "已修/计划课程",
+print_footer: "由 Transfer-OS 生成 · ucplan.org",
+
 plan_untitled: "未命名规划",
 plan_load: "载入",
 plan_del: "删除",
@@ -359,6 +396,9 @@ en: {
 app_tag_sub: "UC Transfer Admission Guarantee · rule-engine based, for reference only",
 app_cmp_sub: "See how the same courses count at different UCs · public ASSIST data",
 title_compare: "Transfer OS · Course Comparison",
+title_tag: "Transfer OS · TAG Check",
+title_validate: "Transfer OS · Plan Validator",
+title_home: "Transfer OS",
 nav_tag: "TAG Check", nav_compare: "Compare",
 nav_home: "Home",
 app_home_sub: "CCC-to-UC transfer toolkit",
@@ -456,6 +496,19 @@ f_targets: "Target campuses", f_targets_opt: "(multi-select, tap to toggle)",
 f_major2: "Major",
 f_major2_hint: "Coverage includes CS, economics, biology, psychology and more; additional majors coming.",
 f_courses: "Completed / planned courses", f_courses_opt: "(one per line, e.g. CS A250)",
+transcript_paste_link: "Paste from your unofficial transcript",
+transcript_paste_label: "Paste unofficial transcript text",
+transcript_paste_ph: "MATH 1A Calculus I 5.00 A",
+transcript_find: "Find courses",
+transcript_confirm: "Add selected courses",
+transcript_none: "No course codes matched this college. Check the pasted text or the selected college.",
+transcript_pick: "Select at least one course.",
+transcript_added: p => `Added ${p.n} course(s).`,
+  f_cc2: "Second community college (optional)", f_cc2_none: "No second college",
+  f_cc2_hint: "Pick this only if you take classes at another college to cover what your home college doesn't offer",
+  f_courses2: "Completed / planned courses (second college)", cc2_remove: "Remove second college",
+  need_at: p => `Offered at ${p.ccs}`,
+  val_cc2_note: "Note: validation currently covers one college only; support for a second college will come in a later update.",
 ph_major2: "e.g. computer science",
 ph_courses: "CS A250\nMATH A180\nENGL A100",
 btn_compare: "Generate Comparison",
@@ -536,6 +589,11 @@ ch_f_trend_down: p => `applicants ${p.p}% YoY (less competitive)`,
 ch_f_trend_flat: p => `applicants ${p.p}% YoY`,
 tag_strip_title: "🛡️ TAG backup check",
 tag_strip_tip: "GPA thresholds at the six TAG campuses (Davis, Irvine, Merced, Riverside, Santa Barbara, Santa Cruz) vs your GPA. Note: these six TAG campuses are a different set from the comparison targets you picked above. Major-exclusion matching is keyword-based — verify on official pages",
+tag_not_excluded: "Not on excluded list",
+tag_enter_gpa: "Enter your GPA to compare with the threshold.",
+"tagcs_uc-merced": "Computer Science is in the School of Engineering: TAG is open (all majors are open), minimum GPA 3.0, plus the major's prerequisite courses. Source: UC 2027-28 TAG matrix.",
+"tagcs_uc-riverside": "Computer Science is in Bourns Engineering: TAG is open, minimum GPA 3.6, and major-preparation courses (grade C or better) are required. Source: UC 2027-28 TAG matrix.",
+"tagcs_uc-santa-cruz": "Computer Science (B.A./B.S.) is a UCSC screening major: TAG is open (no excluded majors), GPA 3.0, plus the major's selection criteria. Source: UC 2027-28 TAG matrix and the UCSC TAG page.",
 tag_no: "No TAG",
 tag_excluded_note: "major on the exclusion list",
 tag_partial_note: "meets some colleges/majors",
@@ -572,6 +630,21 @@ btn_handoff: "Analyze in Compare →",
 plans_title: "📁 My plans",
 ph_plan_name: "Name this plan…",
 btn_save_plan: "Save",
+btn_print_counselor: "Print for counselor",
+btn_copy_link: "Copy plan link",
+link_copied: "Link copied. It does not include GPA.",
+link_copy_fail: "Copy failed. Long-press the link to copy it manually.",
+plan_link_replace_q: "Replace your saved plan with the plan in this link?",
+plan_link_replace: "Replace my plan",
+plan_link_keep: "Keep my plan",
+plan_link_kept: "Kept your saved plan.",
+print_title: "Transfer plan summary",
+print_college: "Community college",
+print_major: "Major",
+print_targets: "Target campuses",
+print_courses: "Courses taken / planned",
+print_footer: "Generated by Transfer-OS · ucplan.org",
+
 plan_untitled: "Untitled plan",
 plan_load: "Load",
 plan_del: "Delete",
@@ -706,6 +779,9 @@ es: {
 app_tag_sub: "Garantía de admisión por transferencia de UC · evaluado por motor de reglas, solo de referencia",
 app_cmp_sub: "Ve cómo cuentan los mismos cursos en distintas UC · datos públicos de ASSIST",
 title_compare: "Transfer OS · Comparación de cursos",
+title_tag: "Transfer OS · Verificación TAG",
+title_validate: "Transfer OS · Validador de plan",
+title_home: "Transfer OS",
 nav_tag: "Verificar TAG", nav_compare: "Comparar",
 nav_home: "Inicio",
 app_home_sub: "Kit de transferencia CCC → UC",
@@ -803,6 +879,19 @@ f_targets: "Universidades de destino", f_targets_opt: "(selección múltiple, to
 f_major2: "Carrera",
 f_major2_hint: "Cobertura incluye CS, economía, biología, psicología y más; más carreras próximamente.",
 f_courses: "Cursos completados / planeados", f_courses_opt: "(uno por línea, p. ej. CS A250)",
+transcript_paste_link: "Pegar desde tu expediente no oficial",
+transcript_paste_label: "Pega el texto del expediente no oficial",
+transcript_paste_ph: "MATH 1A Calculus I 5.00 A",
+transcript_find: "Buscar cursos",
+transcript_confirm: "Añadir cursos seleccionados",
+transcript_none: "No se encontraron códigos de este colegio. Revisa el texto pegado o el colegio elegido.",
+transcript_pick: "Selecciona al menos un curso.",
+transcript_added: p => `Se añadieron ${p.n} curso(s).`,
+  f_cc2: "Segundo colegio comunitario (opcional)", f_cc2_none: "Sin segundo colegio",
+  f_cc2_hint: "Elige esto solo si tomas cursos en otro colegio para cubrir lo que tu colegio no ofrece",
+  f_courses2: "Cursos completados / planeados (segundo colegio)", cc2_remove: "Quitar segundo colegio",
+  need_at: p => `Se ofrece en ${p.ccs}`,
+  val_cc2_note: "Nota: la validación cubre un solo colegio por ahora; el segundo colegio se añadirá en una actualización posterior.",
 ph_major2: "p. ej. computer science",
 ph_courses: "CS A250\nMATH A180\nENGL A100",
 btn_compare: "Generar comparación",
@@ -883,6 +972,11 @@ ch_f_trend_down: p => `solicitantes ${p.p}% interanual (menos competencia)`,
 ch_f_trend_flat: p => `solicitantes ${p.p}% interanual`,
 tag_strip_title: "🛡️ Verificación TAG",
 tag_strip_tip: "Umbrales de GPA de los seis campus TAG (Davis, Irvine, Merced, Riverside, Santa Barbara, Santa Cruz) frente a tu GPA. Nota: estos seis campus TAG son un conjunto distinto de los destinos de comparación elegidos arriba. La exclusión de carreras es por palabras clave — verifícala en las páginas oficiales",
+tag_not_excluded: "No está en la lista de excluidas",
+tag_enter_gpa: "Ingresa tu GPA para compararlo con el umbral.",
+"tagcs_uc-merced": "Ciencias de la Computación está en la School of Engineering: el TAG está abierto (todas las carreras), GPA mínimo 3.0, más los cursos prerrequisito de la carrera. Fuente: matriz TAG 2027-28 de UC.",
+"tagcs_uc-riverside": "Ciencias de la Computación está en Bourns Engineering: el TAG está abierto, GPA mínimo 3.6 y se exigen cursos de preparación de la carrera (nota C o mejor). Fuente: matriz TAG 2027-28 de UC.",
+"tagcs_uc-santa-cruz": "Ciencias de la Computación (B.A./B.S.) es una carrera con selección en UCSC: el TAG está abierto (sin carreras excluidas), GPA 3.0, más los criterios de selección de la carrera. Fuente: matriz TAG 2027-28 de UC y la página TAG de UCSC.",
 tag_no: "Sin TAG",
 tag_excluded_note: "carrera en la lista de exclusión",
 tag_partial_note: "cumple en algunas facultades/carreras",
@@ -1049,7 +1143,7 @@ v_st_ok: "Transferible", v_st_denied: "Denegado", v_st_unknown: "Sin verificar",
 }
 };
 
-var APP_LANG = "zh";
+var APP_LANG = "en";
 var LANG_LABEL = { zh: "中文", en: "EN", es: "ES" };
 var HTML_LANG = { zh: "zh-CN", en: "en", es: "es" };
 
@@ -1080,17 +1174,12 @@ function t(key, params) {
   return (typeof v === "function") ? v(params || {}) : v;
 }
 
-/* 标点辅助：供旧版页面脚本调用 */
-function t_sep() { return t("verdict_list_sep"); }
-function t_semi() { return t("verdict_sep2"); }
-function t_colon() { return APP_LANG === "zh" ? "：" : ": "; }
-
 function setLang(l) {
-  if (!I18N[l]) l = "zh";
+  if (!I18N[l]) l = "en";
   APP_LANG = l;
   try { localStorage.setItem("transferos_lang", l); } catch (e) {}
   if (typeof document !== "undefined") {
-    document.documentElement.lang = HTML_LANG[l] || "zh-CN";
+    document.documentElement.lang = HTML_LANG[l] || "en";
   }
   if (typeof applyI18n === "function") applyI18n();
 }
@@ -1127,22 +1216,35 @@ function i18n_check(requiredKeys) {
   return missing;
 }
 
+/* 首次访问的默认语言：已存的手动选择优先；否则按浏览器语言：
+ * zh* → zh，es* → es，其余一律 en（英文兜底，不再默认中文）。 */
+function detectLang(navLang) {
+  var nav = String(navLang || "").toLowerCase();
+  if (nav.indexOf("zh") === 0) return "zh";
+  if (nav.indexOf("es") === 0) return "es";
+  return "en";
+}
+
 function initLang() {
   var l = "";
   try { l = localStorage.getItem("transferos_lang") || ""; } catch (e) {}
-  if (!l) {
-    /* 首次访问：按浏览器语言默认。旧逻辑永远默认中文，英文用户首屏是中文、
-     * 必须手动点 EN 才切英文。存过的偏好优先，不覆盖。 */
+  if (!I18N[l]) {
     var nav = "";
-    try { nav = (navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
-    l = nav.indexOf("es") === 0 ? "es" : nav.indexOf("en") === 0 ? "en" : "zh";
+    try {
+      nav = (navigator.languages && navigator.languages[0]) || navigator.language || navigator.userLanguage || "";
+    } catch (e) {}
+    l = detectLang(nav);
   }
-  if (!I18N[l]) l = "zh";
   APP_LANG = l;
   if (typeof document !== "undefined") {
-    document.documentElement.lang = HTML_LANG[l] || "zh-CN";
+    document.documentElement.lang = HTML_LANG[l] || "en";
   }
 }
+
+/* 列表 / 冒号 / 分号分隔符：中文用全角，其余语言用半角，避免英文界面混入中文标点 */
+function t_sep() { return APP_LANG === "zh" ? "、" : ", "; }
+function t_semi() { return APP_LANG === "zh" ? "；" : "; "; }
+function t_colon() { return APP_LANG === "zh" ? "：" : ": "; }
 
 /* Read an arriving ?ref= value from the URL only; it is never stored. */
 (function () {
