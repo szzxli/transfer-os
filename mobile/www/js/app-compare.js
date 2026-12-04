@@ -219,7 +219,8 @@ function cmp_handlePlanLink() {
     targets: (qs.get("targets") || shared.uc || "").split(",").map(s => s.trim()).filter(Boolean),
     courses: shared.terms.flatMap(term => term.courses.map(c => c.code)).join("\n"),
   };
-  const existing = (CMP_SAVED && CMP_SAVED.cc_name)
+  /* A college/targets-only state (from this link's own ?cc_name= / ?targets= URL params) is not a saved plan. */
+  const existing = (CMP_SAVED && CMP_SAVED.cc_name && (CMP_SAVED.major_query || CMP_SAVED.courses))
     ? cmp_sharePlanFromData({ cc_name: CMP_SAVED.cc_name, major_query: CMP_SAVED.major_query, targets: CMP_SAVED.targets, courses: CMP_SAVED.courses })
     : null;
   const action = PlanShare.decideShareAction(existing, cmp_sharePlanFromData(incoming));

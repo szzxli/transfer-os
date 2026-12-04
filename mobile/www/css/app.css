@@ -535,10 +535,11 @@ details.more summary { font-size: 14px; color: var(--brand1); cursor: pointer; p
 /* Print for counselor: one-page summary sheet */
 #printSheet { display: none; }
 @media print {
-  body * { visibility: hidden; }
-  #printSheet, #printSheet * { visibility: visible; }
+  /* display:none (not just visibility) so hidden page content does not add blank trailing pages */
+  body > *:not(.page) { display: none !important; }
+  .page > *:not(#printSheet) { display: none !important; }
   #printSheet {
-    display: block; position: absolute; inset: 0; padding: 24px;
+    display: block; position: static; padding: 24px;
     font-size: 13px; line-height: 1.5; color: #000; background: #fff;
   }
   #printSheet h1 { font-size: 18px; margin: 0 0 12px; }
