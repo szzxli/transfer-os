@@ -1321,7 +1321,7 @@ function cmp_chanceCard(d, chanceArr, gpa) {
     if (tt.status === "no_agreement") return "";
     const ch = chanceArr[i];
     const inner = (!ch || ch.na || ch.naMajor)
-      ? `<span class="st no_agreement">—</span><div class="hint">${cmp_escape(t(ch && ch.naMajor ? "ch_no_major" : "ch_no_data"))}</div>`
+      ? `<span class="st no_agreement">—</span><div class="hint">${ch && ch.naMajor ? cmp_escape(t("ch_no_major")) : `<a href="https://www.universityofcalifornia.edu/about-uc/information-center/transfers-major" target="_blank" rel="noopener">${cmp_escape(t("ch_no_data"))}</a>`}</div>`
       : `${cmp_bandChip(ch.band)}<div class="hint">${ch.factors.map(f => cmp_escape(f)).join(" · ")}</div>`;
     return `<div class="req"><span class="code">${cmp_escape(tt.target_name)}</span> ${inner}</div>`;
   }).join("");

@@ -222,7 +222,8 @@ function va_render(d) {
         : `<span class="st warn">${va_escape(t("ge_missing", { n: a.need - a.courses.length }))}</span>`;
       const used = a.courses.length
         ? `<div class="hint">${va_escape(a.courses.join(t_sep()))}</div>` : "";
-      return `<div class="req"><span class="code">${va_escape(a.code)}</span> ${va_escape(nm)} ${st}${used}</div>`;
+      const cvc = a.done ? "" : `<div class="hint"><a href="https://search.cvc.edu/" target="_blank" rel="noopener">${va_escape(t("ge_cvc_link"))}</a></div>`;
+      return `<div class="req"><span class="code">${va_escape(a.code)}</span> ${va_escape(nm)} ${st}${used}${cvc}</div>`;
     }).join("");
     const banner = ge.all_done ? `<div class="hint">${va_escape(t("ge_all_done"))}</div>` : "";
     const ucsdWarn = [...(d.targets || []), ...(d.no_agreement_targets || [])]
@@ -232,6 +233,7 @@ function va_render(d) {
       <div class="cov-head"><h3 style="margin:0">${va_escape(t("sec_ge"))}</h3></div>
       ${banner}${rows}${ucsdWarn}
       <div class="hint">${va_escape(t("ge_note"))}</div>
+      ${ge.all_done ? "" : `<div class="hint">${va_escape(t("ge_cvc_note"))}</div>`}
       <div class="hint" style="margin-top:6px"><a href="https://icas-ca.org/cal-getc/" target="_blank" rel="noopener">${va_escape(t("calgetc_link"))}</a></div>
     </div>`;
   }
