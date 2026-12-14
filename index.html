@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transfer OS</title>
+<meta name="description" content="Open-source transfer planning toolkit for California community college students">
+<link rel="canonical" href="https://szzxli.github.io/transfer-os/mobile/www/">
+<meta http-equiv="refresh" content="2; url=mobile/www/">
+<script>
+(function () {
+  var target = 'mobile/www/' + window.location.search + window.location.hash;
+  var link = document.getElementById('app-link');
+  if (link) link.href = target;
+  window.location.replace(target);
+})();
+</script>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f4f6f5; color: #132625; }
+  .box { text-align: center; padding: 24px; }
+  .brand { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+  p { margin: 6px 0 18px; color: #4a5a58; }
+  a.btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: #132625; color: #fff; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="brand">🎓 Transfer OS</div>
+  <p>Opening the transfer planner…</p>
+  <a class="btn" id="app-link" href="mobile/www/">Open Transfer OS</a>
+</div>
+</body>
+</html>
