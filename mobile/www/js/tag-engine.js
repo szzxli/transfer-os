@@ -142,6 +142,19 @@ function te_humanUnknown(path) {
   return seg.replace(/_/g, " ");
 }
 
+/* 学院/专业没对上时：若 GPA 低于该校规则里最低的门槛，则任何学院都不满足，判 fail；否则保持 skip（阈值未知） */
+function te_lowestGpa(gpaRule) {
+  let lo = null;
+  const walk = v => {
+    if (typeof v === "number") { if (lo === null || v < lo) lo = v; }
+    else if (v && typeof v === "object" && !Array.isArray(v)) {
+      for (const k of Object.keys(v)) if (k !== "note") walk(v[k]);
+    }
+  };
+  walk(gpaRule);
+  return lo;
+}
+
 function te_checkGpa(requirements, profile) {
   const L = t("label_gpa");
   const gpaRule = requirements.min_gpa !== undefined ? requirements.min_gpa : requirements.min_gpa_by_major;
@@ -149,8 +162,13 @@ function te_checkGpa(requirements, profile) {
     return te_makeCheck("gpa", L, TE_SKIP, t("d_gpa_skip_norule"));
   const [threshold, matchedRaw] = te_resolveGpa(gpaRule, profile.college, profile.major);
   const matched = te_humanMatched(matchedRaw);
-  if (threshold === null)
+  if (threshold === null) {
+    const lo = te_lowestGpa(gpaRule);
+    const g = parseFloat(profile.gpa);
+    if (lo !== null && isFinite(g) && g < lo)
+      return te_makeCheck("gpa", L, TE_FAIL, t("d_gpa_fail", { gpa: te_gfmt(g), threshold: te_gfmt(lo), matched: t("gpa_scope_lowest") }));
     return te_makeCheck("gpa", L, TE_SKIP, t("d_gpa_skip_nothreshold"));
+  }
   const gpa = profile.gpa;
   if (gpa === null || gpa === undefined || gpa === "")
     return te_makeCheck("gpa", L, TE_WARN, t("d_gpa_warn_nogpa", { matched, threshold }));

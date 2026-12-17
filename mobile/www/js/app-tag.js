@@ -276,8 +276,10 @@ function tag_whatifResultLine() {
 
 function tag_render(r) {
   const box = document.getElementById("result");
-  const verdictCls = r.eligible ? "ok" : "bad";
-  const verdictTxt = r.eligible ? t("verdict_ok") : t("verdict_bad");
+  /* GPA 阈值没解析出来（skip）时，不能给出"基本符合"的结论 */
+  const gpaUnchecked = r.eligible && (r.checks || []).some(c => c.id === "gpa" && c.status === "skip");
+  const verdictCls = !r.eligible ? "bad" : gpaUnchecked ? "warn" : "ok";
+  const verdictTxt = !r.eligible ? t("verdict_bad") : gpaUnchecked ? t("verdict_check_gpa") : t("verdict_ok");
   const checks = r.checks.map(c => `
     <div class="check ${c.status}">
       <span class="badge">${escapeHtml(tag_stName(c.status))}</span>

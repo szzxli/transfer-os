@@ -314,6 +314,7 @@ textarea { min-height: 76px; resize: vertical; }
 .verdict { font-size: 17px; font-weight: 800; margin-top: 4px; }
 .verdict.ok { color: var(--green); }
 .verdict.bad { color: var(--red); }
+.verdict.warn { color: #8a5a00; }
 .verdict-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
 /* ---------- 检查项卡片 ---------- */
