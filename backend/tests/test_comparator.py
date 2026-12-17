@@ -434,11 +434,13 @@ def _shipped_reports():
     if _SHIPPED is not None:
         return _SHIPPED
     root = Path(__file__).resolve().parents[2] / "mobile" / "www" / "js"
+    shards = sorted(root.glob("artic-gz-*.js"), key=lambda p: int(re.search(r"(\d+)", p.stem).group(1)))
+    assert shards, "没有 artic-gz 分片"
     blob = ""
-    for i in range(1, 14):
-        text = (root / f"artic-gz-{i}.js").read_text(encoding="utf-8")
+    for path in shards:
+        text = path.read_text(encoding="utf-8")
         parts = re.findall(r'ARTIC_GZ\+?="([^"]*)"', text)
-        assert parts, f"artic-gz-{i}.js 没有 ARTIC_GZ 字符串"
+        assert parts, f"{path.name} 没有 ARTIC_GZ 字符串"
         blob += "".join(parts)
     data = json.loads(gzip.decompress(base64.b64decode(blob)))
     reports = []
@@ -532,3 +534,29 @@ def test_real_smc_empty_deanza_matches_single_and_monotonic(monkeypatch):
         merged = engine._compare_one(engine._merge_reports([r1, r2]), have)
         assert merged["coverage_pct"] == one["coverage_pct"] == _ACCEPT[campus], campus
         assert _sig(merged) == _sig(one)
+
+
+_NEW = ["UC Santa Barbara", "UC Riverside", "UC Merced"]
+_KEYWORDS = ("computer science", "psychology", "biology", "economics")
+
+
+def test_new_campuses_have_same_college_depth(monkeypatch):
+    """Santa Barbara, Riverside, and Merced use the same 50 colleges and major families."""
+    reports = _shipped_reports()
+    monkeypatch.setattr(engine, "load_reports", lambda: reports)
+    baseline = {r["cc_name"] for r in reports if r["target_name"] == "UC Santa Cruz"}
+    assert len(baseline) == 50
+    for campus in _NEW:
+        rows = [r for r in reports if r["target_name"] == campus]
+        assert {r["cc_name"] for r in rows} == baseline, campus
+        blob = " ".join(r["major"] for r in rows).lower()
+        for kw in _KEYWORDS:
+            assert kw in blob, f"{campus} missing {kw}"
+        years = {r["academic_year"] for r in rows}
+        assert years <= {"2026-2027", "2025-2026"}, years
+        assert "2026-2027" in years
+        out = compare("Santa Monica College", "Computer Science", [campus], ["MATH 7"])
+        target = out["targets"][0]
+        assert target["status"] != "no_agreement", campus
+        assert target["total_requirements"] > 0
+        assert isinstance(target["coverage_pct"], int)

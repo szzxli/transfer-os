@@ -42,7 +42,7 @@ requirements:
     announced: 2026-10-20
     source: https://news.ucmerced.edu/news/2026/transferring-community-college-uc-merced-just-got-easier
     requirements_source: https://admissions.ucmerced.edu/transfer/requirements
-    summary: UC Merced joined the Associate Degree for Transfer (ADT) program (announced with the CCC Chancellor's Office). Students applying to UC Merced for fall 2027 who complete an approved ADT by summer 2027 can transfer into the corresponding major with guaranteed admission and junior standing, and earn the bachelor's degree with no more than 60 additional semester units at UC Merced, provided all program conditions are met. Includes a $4,000 annual scholarship for up to two consecutive academic years while maintaining good standing and eligibility.
+    summary: UC Merced joined the Associate Degree for Transfer (ADT) program (announced with the CCC Chancellor's Office). Students applying to UC Merced for fall 2027 who complete an approved ADT by summer 2027 can transfer into the corresponding major with junior standing, and earn the bachelor's degree with no more than 60 additional semester units at UC Merced, provided all program conditions are met. Includes a $4,000 annual scholarship for up to two consecutive academic years while maintaining good standing and eligibility. Admission terms are the ones published on the requirements page linked above.
     requirements:
       - Complete an approved ADT in the same major applied to at UC Merced
       - Meet UC Merced's junior-level transfer GPA requirement
@@ -60,4 +60,4 @@ requirements:
   tag_major_must_match_uc_app_major: unknown
   notes:
     - Among the six TAG campuses, Merced has the lowest GPA thresholds and the only spring TAG option.
-    - UC Merced joined the ADT program (announced 2026-10-20): approved ADT holders get guaranteed admission with junior standing + $4,000/yr scholarship (up to 2 years) for fall 2027 entry; see adt_guarantee.
+    - UC Merced joined the ADT program (announced 2026-10-20): approved ADT holders are admitted to the matching major with junior standing + $4,000/yr scholarship (up to 2 years) for fall 2027 entry, when the published conditions are met. Details are in the ADT block above.

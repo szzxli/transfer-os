@@ -14,8 +14,12 @@ const vm = require("vm");
 
 const jsDir = path.join(__dirname, "mobile", "www", "js");
 const ctx = { console, ARTIC_GZ: "" };
-for (let i = 1; i <= 13; i++) {
-  vm.runInNewContext(fs.readFileSync(path.join(jsDir, `artic-gz-${i}.js`), "utf8"), ctx);
+const shards = fs.readdirSync(jsDir)
+  .filter(name => /^artic-gz-\d+\.js$/.test(name))
+  .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+if (!shards.length) throw new Error("no artic-gz shards");
+for (const name of shards) {
+  vm.runInNewContext(fs.readFileSync(path.join(jsDir, name), "utf8"), ctx);
 }
 ctx.ARTIC_DATA = JSON.parse(zlib.gunzipSync(Buffer.from(ctx.ARTIC_GZ, "base64")).toString("utf8"));
 ctx.t = function (key, params) {
@@ -136,6 +140,22 @@ for (const campus of CAMPUSES) {
     "cp_mergeReports " + campus + " " + merged.coverage_pct + "% != " + one.coverage_pct + "%");
   check(sig(merged) === sig(one),
     "cp_mergeReports " + campus + " item list differs from r1");
+}
+
+const NEW = ["UC Santa Barbara", "UC Riverside", "UC Merced"];
+const colleges = new Set(reports.map(r => r.cc_name));
+check(colleges.size === 50, "college count " + colleges.size);
+for (const campus of NEW) {
+  const rows = reports.filter(r => r.target_name === campus);
+  const got = new Set(rows.map(r => r.cc_name));
+  check(got.size === colleges.size, campus + " colleges " + got.size);
+  const blob = rows.map(r => r.major).join(" ").toLowerCase();
+  for (const kw of ["computer science", "psychology", "biology", "economics"]) {
+    check(blob.includes(kw), campus + " missing " + kw);
+  }
+  const out = ctx.cp_compare(SMC, MAJOR, [campus], COURSES);
+  check(out.targets[0].status !== "no_agreement" && out.targets[0].total_requirements > 0,
+    campus + " SMC Computer Science has no agreement");
 }
 
 console.log(pass + "/" + (pass + fail));

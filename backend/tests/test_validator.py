@@ -6,7 +6,6 @@
 import pytest
 
 from validator import validate_plan
-from comparator.engine import load_reports
 
 
 # ---------------------------------------------------------------------------
@@ -128,9 +127,12 @@ def test_or_group_single_suffices():
 # ---------------------------------------------------------------------------
 
 def test_real_data_occ_cs():
-    """OCC 计划：CS A250+CS A200 满足 61B；MATH A180 转 MATH 51。"""
-    reports = load_reports()
-    assert reports, "data/raw 下没有报告，集成测试跳过"
+    """OCC 计划：CS A250+CS A200 满足 61B；MATH A180 转 MATH 51。
+
+    用随包 articulation（和对比页同一份），不依赖 gitignore 的 data/raw。
+    """
+    from tests.test_comparator import _shipped_reports
+    reports = _shipped_reports()
     r = validate_plan(
         "Orange Coast College", ["UC Berkeley"], "computer science",
         {"Fall 2026": ["CS A250", "CS A200", "MATH A180",
@@ -151,10 +153,14 @@ def test_real_data_occ_cs():
 
 
 def test_no_agreement_target():
-    """无协议目标校：记 no_agreement，不判死。"""
-    reports = load_reports()
-    r = validate_plan("Orange Coast College", ["UCLA"], "computer science",
+    """无协议目标校：记 no_agreement，不判死。
+
+    UCLA 现在有协议，所以用一个不存在的校名走这条路径。
+    """
+    from tests.test_comparator import _shipped_reports
+    reports = _shipped_reports()
+    r = validate_plan("Orange Coast College", ["UC Nowhere"], "computer science",
                       {"Fall 2026": ["CS A250"]}, reports=reports)
-    assert r["no_agreement_targets"] == ["UCLA"]
+    assert r["no_agreement_targets"] == ["UC Nowhere"]
     v = r["terms"][0]["courses"][0]
     assert v["transferable"] == "unknown"

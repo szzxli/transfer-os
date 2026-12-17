@@ -453,7 +453,7 @@ def check_eligibility(school: str, profile: dict | None = None, rules_dir=None) 
         "risks": risks,
         "unknown_skipped": unknown_skipped,
         "info": info,
-        "_disclaimer": "规则引擎判定，仅供参考；unknown 项请人工核对官网，不构成录取保证。",
+        "_disclaimer": "规则引擎判定，仅供参考；unknown 项请人工核对官网，不是录取决定。",
     }
 
 
