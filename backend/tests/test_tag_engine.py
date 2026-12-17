@@ -92,9 +92,15 @@ def test_riverside_units_below_30_fails():
 
 
 def test_bachelor_degree_fails():
-    r = check_eligibility("uc-riverside", riverside_profile(has_bachelor_degree=True))
+    # Davis still publishes this bar. Riverside's current TAG page does not, so it warns.
+    r = check_eligibility("uc-davis", {
+        "gpa": 3.6, "college": "college_of_letters_and_science", "major": "economics",
+        "units_completed": 40, "english_done": 2, "math_done": 1, "has_bachelor_degree": True,
+    })
     assert get_check(r, "bachelor")["status"] == "fail"
     assert r["eligible"] is False
+    riverside = check_eligibility("uc-riverside", riverside_profile(has_bachelor_degree=True))
+    assert get_check(riverside, "bachelor")["status"] == "warn"
 
 
 def test_english_none_done_fails():
@@ -179,6 +185,32 @@ def test_result_shape():
                 "unknown_skipped", "info"]) <= set(r.keys())
     assert r["info"]["source"].startswith("http")
     assert r["info"]["verified_date"]
+
+
+def test_santa_barbara_gpa_and_excluded_computer_science():
+    low = check_eligibility("uc-santa-barbara", {"gpa": 3.39, "major": "Economics", "units_completed": 45, "english_done": 2, "math_done": 1})
+    assert get_check(low, "gpa")["status"] == "fail"
+    ok = check_eligibility("uc-santa-barbara", {"gpa": 3.4, "major": "Economics", "units_completed": 45, "english_done": 2, "math_done": 1})
+    assert get_check(ok, "gpa")["status"] == "pass"
+    cs = check_eligibility("uc-santa-barbara", {"gpa": 3.8, "major": "Computer Science", "units_completed": 45, "english_done": 2, "math_done": 1})
+    assert get_check(cs, "excluded_major")["status"] == "fail"
+    assert "not_eligible" in ok["unknown_skipped"]
+
+
+def test_riverside_closed_credential_major_and_cnas_floor():
+    closed = check_eligibility(
+        "uc-riverside",
+        riverside_profile(major="Education, Society, and Human Development with Teaching Credential", gpa=3.9),
+    )
+    assert get_check(closed, "excluded_major")["status"] == "fail"
+    # Current UCR TAG page lists every CNAS major at 2.80. No separate Data Science figure.
+    ds = check_eligibility(
+        "uc-riverside",
+        riverside_profile(gpa=2.85, college="college_of_natural_and_agricultural_sciences", major="data_science"),
+    )
+    assert get_check(ds, "gpa")["status"] == "pass"
+    assert "not_eligible" in ds["unknown_skipped"]
+    assert "winter_tag" in ds["unknown_skipped"]
 
 
 def test_spring_units_over_limit_warns():

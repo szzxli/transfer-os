@@ -37,6 +37,54 @@ def build_tag_data() -> dict:
     return data
 
 
+def load_shipped_artic() -> list:
+    """已发布的紧凑报告（artic-gz-*.js）。增量抓取时用来保留尚未重抓的学校。"""
+    import base64
+    import gzip
+
+    shards = sorted(
+        OUT_JS.glob("artic-gz-*.js"),
+        key=lambda p: int(re.search(r"(\d+)", p.stem).group(1)),
+    )
+    if not shards:
+        return []
+    b64 = ""
+    for path in shards:
+        m = re.search(r'ARTIC_GZ\s*\+?=\s*"([^"]*)"', path.read_text(encoding="utf-8"))
+        if not m:
+            raise ValueError(f"{path.name} 没有 ARTIC_GZ 字符串")
+        b64 += m.group(1)
+    data = json.loads(gzip.decompress(base64.b64decode(b64)))
+    if not isinstance(data, list):
+        raise ValueError("已发布 articulation 不是列表")
+    return data
+
+
+def _report_key(report: dict) -> tuple:
+    return (report.get("cc") or "", report.get("target") or "", report.get("major") or "")
+
+
+def _prefer_report(current: dict, incoming: dict) -> dict:
+    """同一 (学院, 目标校, 专业) 保留较新学年；学年相同则保留映射更多的那份。"""
+    if (incoming.get("year") or "") > (current.get("year") or ""):
+        return incoming
+    if (incoming.get("year") or "") < (current.get("year") or ""):
+        return current
+    if len(incoming.get("mappings") or []) >= len(current.get("mappings") or []):
+        return incoming
+    return current
+
+
+def merge_artic(shipped: list, fresh: list) -> list:
+    merged = {}
+    for report in shipped:
+        merged[_report_key(report)] = report
+    for report in fresh:
+        key = _report_key(report)
+        merged[key] = _prefer_report(merged[key], report) if key in merged else report
+    return list(merged.values())
+
+
 def build_artic_data() -> list:
     reports = []
     for path in sorted(RAW_DIR.glob("assist_*.json")):
@@ -155,7 +203,7 @@ def rewrite_shard_refs(names: list[str]) -> dict:
     if not gz:
         raise ValueError("write_artic_gz 未返回任何 artic-gz 分片")
     report = {}
-    for rel in ("compare.html", "validate.html"):
+    for rel in ("compare.html", "validate.html", "semester.html"):
         p = www / rel
         text = p.read_text(encoding="utf-8")
         m = _re.search(r'<script src="js/artic-gz-1\.js\?v=([^"]*)"></script>', text)
@@ -341,7 +389,10 @@ def write_gz_bundle(out_dir: Path, base: str, var_name: str,
 def main():
     OUT_JS.mkdir(parents=True, exist_ok=True)
     tag = build_tag_data()
-    artic = build_artic_data()
+    shipped = load_shipped_artic()
+    fresh = build_artic_data()
+    artic = merge_artic(shipped, fresh)
+    print(f"articulation 合并: 已发布 {len(shipped)} + 新抓取 {len(fresh)} -> {len(artic)}")
     n1 = write_js_module(OUT_JS / "tag-data.js", "TAG_DATA", tag)
     tc = build_tagchance_data(tag)
     ntc = write_js_module(OUT_JS / "tagchance-data.js", "TAG_CHANCE", tc)

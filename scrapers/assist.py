@@ -83,6 +83,10 @@ KNOWN_TARGET_IDS = {
     "UC Berkeley": 79,
     "UCLA": 117,
     "UC San Diego": 7,
+    # Verified live 2026-12-16 via /api/institutions (visible name, not an alias).
+    "UC Santa Barbara": 128,  # University of California, Santa Barbara
+    "UC Riverside": 46,       # University of California, Riverside
+    "UC Merced": 144,         # University of California, Merced
     "CSU Long Beach": 81,  # community record, not yet re-verified
 }
 

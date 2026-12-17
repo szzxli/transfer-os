@@ -16,6 +16,8 @@ day) reviews the diff before merge.
 ## 2. Rebuild the shipped data
 ```
 python3 mobile/scripts/build-data.py        # rewrites mobile/www/js/artic-gz-*.js, tag-data.js, tagchance-data.js, ...
+# build-data.py keeps articulation already shipped in artic-gz-*.js and merges data/raw on top
+# (same college + campus + major: newer academic year wins). A partial raw pull does not drop campuses.
 python3 mobile/scripts/build-coverage.py    # rewrites mobile/www/coverage.json (colleges, UC majors, data years)
 ```
 Bump the service-worker cache name (`CACHE` in `mobile/www/sw.js`) and the `?v=` on the script tags in the HTML.

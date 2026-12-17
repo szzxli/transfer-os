@@ -35,6 +35,13 @@
 - 已确认：3.4 GPA（fall 2026 截止）、不可 TAG 专业（创意学院全部、工程学院全部含 CS、舞蹈/音乐/戏剧特定学位）、selective L&S 专业需 major prep（精算、生物、化学、经济、数学、物理、统计等 8 个方向）、30/60 学分、UC-E+UC-M fall 完成、19 学分上限、80 semester 上限、2.0 + 无 C 以下、**TAG 专业必须与申请专业一致（true）**、TAP 9/1–9/30、UC 申请 10/1–11/30、TAU 1/31/2027、pre-major 说明、AP 可计学分、senior standing 90 semester 红线
 - 未找到：无（本文件字段完整）
 
+## 2026-12-16 复核（Santa Barbara / Riverside / Merced）
+
+- UC Santa Barbara（https://admissions.sa.ucsb.edu/tag ，专业归属另见 https://admissions.sa.ucsb.edu/majors）：Fall 2027 页面与旧稿有出入，已按现页改写。GPA 3.40（2026 年秋季结束前）；30/60 学分；UC-E / UC-M；春季不超过 19 学分；高年级红线是 80 semester / 120 quarter（旧稿写成 90/135，已改正）。工程学院与创意学院全部专业不可 TAG。Computer Science 同时出现在这两所学院（majors 页），因此两条都列入排除。选择性专业的专业课 GPA 写在各专业的 ASSIST 协议里，本页没有一个全校统一数字，不编。学士学位是否可申请：现页未写，标 unknown。
+- UC Riverside（https://admissions.ucr.edu/transfer/transfer-admission-guarantee）：GPA 表与 2026-10-15 稿一致（BCOE CS 3.60 / CompE 3.30 / MechE 3.10 / 其他 3.00；CHASS 心理与 Theatre, Film, and Digital Production 3.30、其他 2.80；CNAS 2.80；商学院 2.80；教育 2.70；公共政策 2.70）。现页把 CNAS 全部专业写成 2.80，没有单独的 Data Science 3.0，已删掉该数字。不可 TAG：Art (Studio)，以及 Education, Society, and Human Development with Teaching Credential。现页写明 IGETC / Cal-GETC 不是 TAG 条件。学士学位、前 UC、冬季 TAG：现页未写，标 unknown。
+- UC Merced（https://admissions.ucmerced.edu/transfer/tag）：2026-12-16 请求返回 HTTP 403，本次未能重读。`uc-merced.yaml` 保持 2026-10-23 已核验的内容，未改数字。
+- 三校都没有与 UCLA Transfer Profile 同结构的分专业录取率 / GPA 四分位。对比页录取率栏对这三校留空，与 Berkeley、Davis、Irvine、San Diego、Santa Cruz 相同。
+
 ## 通用说明
 - 所有数字均来自上述来源的原文，未编造；凡来源未明确的字段一律标 `unknown`。
 - 各校 "admission_cycle" 字段标注了数字所描述的入学周期（多为 Fall 2027，即 2026-27 学年 TAG）。
