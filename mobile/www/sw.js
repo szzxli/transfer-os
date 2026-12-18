@@ -1,5 +1,5 @@
 /* Transfer OS service worker — offline-first cache for the static app shell */
-const CACHE = 'transfer-os-v60';
+const CACHE = 'transfer-os-v61';
 const ASSETS = [
   './',
   './index.html',
@@ -42,6 +42,7 @@ const ASSETS = [
   './js/validator.js',
   './js/app-tag.js',
   './js/app-compare.js',
+  './js/ap-uc.js',
   './js/app-semester.js',
   './js/app-validate.js',
   './icons/icon-192.png',

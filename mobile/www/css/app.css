@@ -142,6 +142,27 @@ textarea { min-height: 76px; resize: vertical; }
 .transcript-match { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 15px; }
 .transcript-match input { width: 20px; height: 20px; accent-color: var(--brand1); flex-shrink: 0; }
 .transcript-match .grade { color: var(--muted); font-size: 13px; }
+.ap-exams { margin-top: 14px; max-width: 100%; overflow-wrap: anywhere; }
+.ap-exams summary {
+  cursor: pointer; font-weight: 800; color: var(--brand1);
+  padding: 10px 0; overflow-wrap: anywhere;
+}
+.ap-exams summary:focus-visible { outline: 2.5px solid var(--brand1); outline-offset: 2px; }
+.ap-add {
+  appearance: none; -webkit-appearance: none;
+  background: none; border: none; color: var(--brand1);
+  font-weight: 800; font-size: 14px; font-family: inherit;
+  padding: 8px 0; min-height: 44px; cursor: pointer;
+}
+.ap-row {
+  display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center;
+  padding: 8px 0; border-top: 1px solid var(--line); max-width: 100%;
+}
+.ap-row .ap-name { flex: 1 1 auto; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.ap-row .ap-remove { flex: 0 0 auto; }
+.ap-row select.ap-score { flex: 1 1 100%; width: 100%; max-width: 100%; min-width: 0; }
+.ap-block { max-width: 100%; overflow-wrap: anywhere; }
+.ap-block a, .ap-exams a { word-break: break-word; }
 
 /* ---------- 芯片多选 ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }

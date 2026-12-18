@@ -5,6 +5,8 @@ const LS_KEY = "transferos_cmp_form";
 let CMP_OPTS = null;
 let CMP_SAVED = {};
 let lastCmpResult = null;
+let CMP_AP = [];
+let CMP_RUNNING = false;
 
 function cmp_escape(s) {
   return String(s == null ? "" : s)
@@ -141,6 +143,7 @@ function cmp_planData() {
     courses: document.getElementById("courses").value,
     courses2: document.getElementById("courses2").value || "",
     gpa: document.getElementById("gpa").value.trim(),
+    ap: (typeof ap_uc_normalize === "function") ? ap_uc_normalize(CMP_AP) : [],
   };
 }
 function cmp_savePlan() {
@@ -275,6 +278,9 @@ function cmp_loadPlan(id) {
     cmp_renderCc2();
   }
   if (d.courses2) document.getElementById("courses2").value = d.courses2;
+  CMP_AP = (typeof ap_uc_normalize === "function") ? ap_uc_normalize(d.ap) : [];
+  cmp_renderApForm();
+  cmp_apChanged();
   cmp_buildCourseIndex();
   cmp_buildCourseIndex2();
   cmp_showStep(d.major_query ? 2 : 1);
@@ -309,6 +315,14 @@ function cmp_diffPlan(id) {
   fld(t("f_major2"), old.major_query, cur.major_query);
   fld(t("f_targets"), (old.targets || []).join(t_sep()), (cur.targets || []).join(t_sep()));
   fld(t("f_gpa"), old.gpa, cur.gpa);
+  const apLabel = (list) => {
+    if (typeof ap_uc_normalize !== "function" || typeof AP_UC === "undefined") return "";
+    return ap_uc_normalize(list).map(e => {
+      const exam = ap_uc_exam(e.id);
+      return (exam ? exam.name : e.id) + " (" + e.score + ")";
+    }).join(t_sep());
+  };
+  fld(t("ap_section_title"), apLabel(old.ap), apLabel(cur.ap));
   let html = `<div class="card"><div class="section-title">${cmp_escape(t("diff_title", { name: p.name }))}</div>`;
   if (meta.length) html += meta.map(m => `<div class="req"><div class="hint">${cmp_escape(m)}</div></div>`).join("");
   html += `<div class="hint" style="margin-top:6px">${cmp_escape(t("diff_course_sec"))}</div>`;
@@ -535,6 +549,7 @@ function cmp_init() {
   cmp_buildCourseIndex();
   cmp_buildCourseIndex2();
   cmp_renderPlans();
+  CMP_AP = (typeof ap_uc_normalize === "function") ? ap_uc_normalize(CMP_SAVED && CMP_SAVED.ap) : [];
   cmp_showStep(CMP_SAVED.major_query ? 2 : 1);
   applyI18n();
   cmp_countCourses();
@@ -943,6 +958,7 @@ function cmp_countCourses() {
 
 function cmp_placeholder() {
   const box = document.getElementById("result");
+  box.dataset.cmp = "";
   box.innerHTML = `<div class="ph-card"><div class="illus">${illus("search")}</div>`
     + `<div class="ph-title">${cmp_escape(t("ph_ready_title"))}</div>`
     + `<div class="ph-tip">${cmp_escape(t("ph_cmp_tip"))}</div></div>`;
@@ -963,6 +979,136 @@ function cmp_renderTargets(selected) {
   }).join("") || `<span class="hint">${cmp_escape(t("no_report_for_cc"))}</span>`;
 }
 
+function cmp_apGroups() {
+  const groups = [];
+  if (typeof AP_UC === "undefined") return groups;
+  for (const exam of AP_UC.exams) {
+    let g = groups[groups.length - 1];
+    if (!g || g.name !== exam.group) {
+      g = { name: exam.group, exams: [] };
+      groups.push(g);
+    }
+    g.exams.push(exam);
+  }
+  return groups;
+}
+
+function cmp_renderApForm() {
+  const pick = document.getElementById("apExamPick");
+  const score = document.getElementById("apScorePick");
+  const list = document.getElementById("apList");
+  if (!pick || !score || !list || typeof AP_UC === "undefined" || typeof t !== "function") return;
+  const opt = (exam) => `<option value="${exam.id}">${cmp_escape(exam.name)}</option>`;
+  let examsHtml = `<option value="">${cmp_escape(t("ap_pick_placeholder"))}</option>`;
+  for (const g of cmp_apGroups()) {
+    if (g.exams.length < 2) examsHtml += opt(g.exams[0]);
+    else examsHtml += `<optgroup label="${cmp_escape(g.name)}">${g.exams.map(opt).join("")}</optgroup>`;
+  }
+  pick.innerHTML = examsHtml;
+  pick.value = "";
+  score.innerHTML = AP_UC_SCORES.map(s => `<option value="${s}">${cmp_escape(t("ap_score_" + s))}</option>`).join("");
+  score.value = "unknown";
+  if (!CMP_AP.length) {
+    list.innerHTML = `<div class="hint">${cmp_escape(t("ap_none"))}</div>`;
+    return;
+  }
+  list.innerHTML = CMP_AP.map(row => {
+    const exam = ap_uc_exam(row.id);
+    if (!exam) return "";
+    const opts = AP_UC_SCORES.map(s =>
+      `<option value="${s}"${s === row.score ? " selected" : ""}>${cmp_escape(t("ap_score_" + s))}</option>`).join("");
+    return `<div class="ap-row"><span class="ap-name">${cmp_escape(exam.name)}</span>`
+      + `<button type="button" class="linkbtn ap-remove" onclick="cmp_apRemove('${exam.id}')">${cmp_escape(t("ap_remove"))}</button>`
+      + `<select class="ap-score" aria-label="${cmp_escape(t("ap_pick_score") + " " + exam.name)}" onchange="cmp_apSetScore('${exam.id}', this.value)">${opts}</select></div>`;
+  }).join("");
+}
+
+function cmp_persistAp() {
+  const snap = (typeof ap_uc_normalize === "function") ? ap_uc_normalize(CMP_AP) : [];
+  CMP_AP = snap;
+  try {
+    const prev = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+    prev.ap = snap;
+    localStorage.setItem(LS_KEY, JSON.stringify(prev));
+  } catch (e) { /* 忽略 */ }
+  if (CMP_SAVED && typeof CMP_SAVED === "object") CMP_SAVED.ap = snap;
+}
+
+function cmp_apAdd() {
+  const pick = document.getElementById("apExamPick");
+  const scoreEl = document.getElementById("apScorePick");
+  const msg = document.getElementById("apFormMsg");
+  const id = pick ? pick.value : "";
+  if (!id || typeof ap_uc_exam !== "function" || !ap_uc_exam(id)) {
+    if (msg) msg.textContent = t("ap_pick_first");
+    return;
+  }
+  const score = scoreEl && AP_UC_SCORES.indexOf(scoreEl.value) !== -1 ? scoreEl.value : "unknown";
+  const existing = CMP_AP.find(e => e.id === id);
+  if (existing) {
+    existing.score = score;
+    if (msg) msg.textContent = t("ap_dup");
+  } else {
+    CMP_AP.push({ id: id, score: score });
+    if (msg) msg.textContent = "";
+  }
+  cmp_renderApForm();
+  cmp_apChanged();
+}
+
+function cmp_apSetScore(id, score) {
+  const row = CMP_AP.find(e => e.id === id);
+  if (!row || typeof AP_UC_SCORES === "undefined" || AP_UC_SCORES.indexOf(score) === -1) return;
+  row.score = score;
+  cmp_apChanged();
+}
+
+function cmp_apRemove(id) {
+  CMP_AP = CMP_AP.filter(e => e.id !== id);
+  const msg = document.getElementById("apFormMsg");
+  if (msg) msg.textContent = "";
+  cmp_renderApForm();
+  cmp_apChanged();
+}
+
+function cmp_apChanged() {
+  cmp_persistAp();
+  const box = document.getElementById("result");
+  if (CMP_RUNNING || !box || box.dataset.cmp !== "1" || !lastCmpResult) return;
+  const y = window.scrollY || 0;
+  cmp_render(lastCmpResult, { keepScroll: true });
+  window.scrollTo(0, y);
+}
+
+/* 只展示 UC 系统转学科目要求。不改课程对比，不算学分，也不判断能否替代专业预备课。 */
+function cmp_apCard() {
+  if (typeof ap_uc_describe !== "function" || typeof t !== "function") return "";
+  const described = ap_uc_describe(CMP_AP);
+  if (!described.rows.length) return "";
+  const rows = described.rows.map(r => {
+    let status;
+    if (r.kind === "need_score") status = t("ap_need_score");
+    else if (r.kind === "no_credit") status = t("ap_no_credit");
+    else status = t("ap_satisfies", { areas: r.areas });
+    return `<div class="req"><span class="code">${cmp_escape(r.name)}</span>`
+      + `<div class="hint">${cmp_escape(t("ap_score_label"))}${t_colon()}${cmp_escape(t("ap_score_" + r.score))} · ${cmp_escape(status)}</div></div>`;
+  }).join("");
+  const english = described.showEnglishNote ? `<div class="hint">${cmp_escape(t("ap_english_note"))}</div>` : "";
+  const multi = described.showMultiNote ? `<div class="hint">${cmp_escape(t("ap_multi_note"))}</div>` : "";
+  const src = (typeof AP_UC !== "undefined" && AP_UC.source) || "";
+  const checked = (typeof AP_UC !== "undefined" && AP_UC.checked) || "";
+  return `<div class="card ap-block" id="apResult">`
+    + `<div class="section-title">${cmp_escape(t("ap_block_title"))}</div>`
+    + `<div class="hint">${cmp_escape(t("ap_legend"))}</div>`
+    + rows + english + multi
+    + `<div class="hint ap-foot">${cmp_escape(t("ap_major_line"))}</div>`
+    + `<div class="hint"><a href="https://assist.org" target="_blank" rel="noopener">${cmp_escape(t("ap_assist_link"))}</a>`
+    + (src ? ` · <a href="${cmp_escape(src)}" target="_blank" rel="noopener">${cmp_escape(t("ap_uc_link"))}</a>` : "")
+    + `</div>`
+    + (checked ? `<div class="meta">${cmp_escape(t("ap_source_line", { date: checked }))}</div>` : "")
+    + `</div>`;
+}
+
 function cmp_run() {
   const box = document.getElementById("result");
   const btn = document.getElementById("go");
@@ -976,17 +1122,19 @@ function cmp_run() {
     .split(/[\n,，;；]+/).map(s => s.trim()).filter(Boolean);
 
   try {
-    CMP_SAVED = { cc_name: ccName, cc2_name: cc2Name, major_query: majorQuery, targets, courses: courses.join("\n"), courses2: courses2.join("\n"), gpa: document.getElementById("gpa").value.trim() };
+    CMP_SAVED = { cc_name: ccName, cc2_name: cc2Name, major_query: majorQuery, targets, courses: courses.join("\n"), courses2: courses2.join("\n"), gpa: document.getElementById("gpa").value.trim(), ap: (typeof ap_uc_normalize === "function") ? ap_uc_normalize(CMP_AP) : [] };
     localStorage.setItem(LS_KEY, JSON.stringify(CMP_SAVED));
   } catch (e) { /* 忽略 */ }
 
   if (!targets.length) {
     box.innerHTML = `<div class="alert">${cmp_escape(t("alert_no_targets"))}</div>`;
+    box.dataset.cmp = "";
     return;
   }
   if (window.tosCount) tosCount("compare-run");
   btn.disabled = true;
   box.innerHTML = skelHTML();
+  CMP_RUNNING = true;
   _cmpExcluded = new Set();
   /* What-If 与黄金路径用的已修课：带学校归属（同一代码两校都修过要分开算） */
   _cmpFullCourses = [
@@ -1000,7 +1148,9 @@ function cmp_run() {
       cmp_render(d);
     } catch (e) {
       box.innerHTML = `<div class="alert">${cmp_escape(t("err_prefix") + e.message)}</div>`;
+      box.dataset.cmp = "";
     }
+    CMP_RUNNING = false;
     btn.disabled = false;
   }, 60);
 }
@@ -1592,12 +1742,12 @@ function cmp_saveResult(btn) {
   if (btn) { btn.disabled = true; btn.textContent = t("fin_saved"); }
 }
 
-function cmp_render(d) {
+function cmp_render(d, opts) {
   const box = document.getElementById("result");
   const newestYear = d.targets.map(x => x.academic_year).filter(Boolean).sort().reverse()[0] || "";
   const gpa = cmp_gpa();
   const chanceArr = d.targets.map(tt => cmp_chanceFor(tt, d, gpa));
-  let html = cmp_verdict(d, chanceArr, gpa) + cmp_unrecCard() + cmp_summaryTable(d, chanceArr) + cmp_actionPlan(d) + cmp_chanceCard(d, chanceArr, gpa);
+  let html = cmp_verdict(d, chanceArr, gpa) + cmp_unrecCard() + cmp_apCard() + cmp_summaryTable(d, chanceArr) + cmp_actionPlan(d) + cmp_chanceCard(d, chanceArr, gpa);
   html += cmp_coursePool(d) + cmp_whatifCard() + cmp_goldenPath(d);
   let idx = 0;
   for (const tt of d.targets) {
@@ -1678,15 +1828,17 @@ function cmp_render(d) {
       <div class="hint" style="margin-top:8px">${cmp_escape(t("fin_note"))}</div>
     </div>`;
   }
+  box.dataset.cmp = "1";
   box.innerHTML = html || (`<div class="empty-card"><div class="illus">${illus("search")}</div>`
     + `<div class="empty-title">${cmp_escape(t("empty_title"))}</div>`
     + `<div class="empty-tip">${cmp_escape(t("empty_cmp_tip"))}</div></div>`);
-  box.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!opts || !opts.keepScroll) box.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 window.__reRender = function () {
   cmp_countCourses();
   cmp_renderPlans();
+  cmp_renderApForm();
   const pd = document.getElementById("planDiff");
   if (pd) pd.innerHTML = "";
   if (typeof TOUR_IDX !== "undefined" && TOUR_IDX >= 0) { tour_show(TOUR_IDX); return; }
