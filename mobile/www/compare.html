@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title data-i18n="title_compare">Transfer OS · Course Comparison</title>
-<link rel="stylesheet" href="css/app.css?v=35">
+<link rel="stylesheet" href="css/app.css?v=36">
 <script src="js/gc.js?v=2"></script>
 <script src="js/plan-share.js?v=1"></script>
 <link rel="manifest" href="manifest.json">
@@ -89,6 +89,19 @@
       <div class="hint" id="courseCount2"></div>
     </div>
 
+    <details class="ap-exams" id="apSection">
+      <summary><span data-i18n="ap_section_title"></span></summary>
+      <div class="hint" data-i18n="ap_section_hint"></div>
+      <label class="f" for="apExamPick" data-i18n="ap_pick_exam"></label>
+      <select id="apExamPick" autocomplete="off"></select>
+      <label class="f" for="apScorePick" data-i18n="ap_pick_score"></label>
+      <select id="apScorePick" autocomplete="off"></select>
+      <div><button type="button" class="ap-add" id="apAdd" onclick="cmp_apAdd()" data-i18n="ap_add"></button></div>
+      <div id="apFormMsg" class="hint" role="status"></div>
+      <div id="apList"></div>
+      <div class="hint" data-i18n="ap_omitted_hint"></div>
+    </details>
+
     <div class="btn-row">
       <button class="btn ghost" id="backStep1" onclick="cmp_toStep1()" data-i18n="btn_back"></button>
       <button class="btn" id="go" onclick="cmp_run()" data-i18n="btn_compare"></button>
@@ -150,10 +163,11 @@
 <script src="js/admit-gz-1.js?v=32"></script>
 <script src="js/admit-boot.js?v=32"></script>
 <script src="js/tagchance-data.js?v=33"></script>
-<script src="js/i18n.js?v=40"></script>
+<script src="js/i18n.js?v=42"></script>
 <script src="js/comparator.js?v=34"></script>
 <script src="js/admit.js?v=32"></script>
-<script src="js/app-compare.js?v=39"></script>
+<script src="js/ap-uc.js?v=1"></script>
+<script src="js/app-compare.js?v=40"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
