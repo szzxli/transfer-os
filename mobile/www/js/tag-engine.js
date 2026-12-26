@@ -334,7 +334,8 @@ function te_checkMajorPrep(requirements, profile) {
   const done = profile.major_prep_done;
   if (done === true) return te_makeCheck("major_prep", L, TE_PASS, t("d_prep_pass"));
   if (done === false) {
-    const txt = typeof text === "string" ? text.trim() : "";
+    const txt = typeof text === "string" ? text.trim()
+      : Array.isArray(text) ? text.map(x => typeof x === "string" ? x : Object.values(x || {}).join(": ")).join(" ") : "";
     return te_makeCheck("major_prep", L, TE_WARN, t("d_prep_warn_no", { text: txt }));
   }
   return te_makeCheck("major_prep", L, TE_SKIP, t("d_prep_skip"));
