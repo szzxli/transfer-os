@@ -1816,7 +1816,7 @@ function cmp_render(d, opts) {
     </div>`;
   }
   if (html) {
-    html += `<a class="next-card" href="validate.html">`
+    html += `<a class="next-card" href="validate.html?from=compare">`
       + `<div><div class="next-title">${cmp_escape(t("next_title"))} · ${cmp_escape(t("next_val"))}</div>`
       + `<div class="next-tip">${cmp_escape(t("next_val_tip"))}</div></div>`
       + `<div class="next-arrow">→</div></a>`;
