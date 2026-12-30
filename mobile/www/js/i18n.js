@@ -155,6 +155,7 @@ ap_omitted_hint: "未列出：UC 页面没有标 UC-E、UC-M、UC-H、UC-B 或 U
   f_courses2: "已修 / 计划修课程（第二所）", cc2_remove: "移除第二所",
   need_at: p => `可在 ${p.ccs} 修`,
   val_cc2_note: "提示：目前只按一所学校校验，第二所学校以后单独一期再做。",
+  v_cc2_result: p => "仅校验了一所学校：" + p.cc + "。",
 ph_major2: "如 computer science",
 ph_courses: "CS A250\nMATH A180\nENGL A100",
 btn_compare: "生成对比矩阵",
@@ -442,7 +443,7 @@ demo_hint: "One tap, see cross-UC comparison in 3 seconds",
 report_bug: "🐞 Report a bug (auto-fills environment)",
 fin_save_btn: "💾 Save this result on this device",
 fin_saved: "Saved on this device ✓",
-fin_home: "See the full pathway guide on the main site →",
+fin_home: "See the full transfer planner on ucplan.org →",
 fin_note: "Saved only in this device's browser — nothing is uploaded.",
 assist_link: "ASSIST official site assist.org ↗",
 calgetc_link: "Official Cal-GETC standards (ICAS) ↗",
@@ -570,6 +571,7 @@ ap_omitted_hint: "Not listed: exams with no UC-E, UC-M, UC-H, UC-B, or UC-S desi
   f_courses2: "Completed / planned courses (second college)", cc2_remove: "Remove second college",
   need_at: p => `Offered at ${p.ccs}`,
   val_cc2_note: "Note: validation currently covers one college only; support for a second college will come in a later update.",
+  v_cc2_result: p => "Checked one college only: " + p.cc + ".",
 ph_major2: "e.g. computer science",
 ph_courses: "CS A250\nMATH A180\nENGL A100",
 btn_compare: "Generate Comparison",
@@ -857,7 +859,7 @@ demo_hint: "Un toque, comparación en 3 segundos",
 report_bug: "🐞 Reportar un error (rellena el entorno)",
 fin_save_btn: "💾 Guardar este resultado en este dispositivo",
 fin_saved: "Guardado en este dispositivo ✓",
-fin_home: "Ver la guía completa de la ruta en el sitio principal →",
+fin_home: "Ver el planificador completo de transferencias en ucplan.org →",
 fin_note: "Se guarda solo en el navegador de este dispositivo; no se sube nada.",
 assist_link: "Sitio oficial de ASSIST assist.org ↗",
 calgetc_link: "Estándares oficiales de Cal-GETC (ICAS) ↗",
@@ -985,6 +987,7 @@ ap_omitted_hint: "No aparecen los exámenes sin designación UC-E, UC-M, UC-H, U
   f_courses2: "Cursos completados / planeados (segundo colegio)", cc2_remove: "Quitar segundo colegio",
   need_at: p => `Se ofrece en ${p.ccs}`,
   val_cc2_note: "Nota: la validación cubre un solo colegio por ahora; el segundo colegio se añadirá en una actualización posterior.",
+  v_cc2_result: p => "Solo se revisó un colegio: " + p.cc + ".",
 ph_major2: "p. ej. computer science",
 ph_courses: "CS A250\nMATH A180\nENGL A100",
 btn_compare: "Generar comparación",
@@ -1268,6 +1271,11 @@ function t(key, params) {
   if (v === undefined) v = I18N.zh[key];
   if (v === undefined) return key;
   return (typeof v === "function") ? v(params || {}) : v;
+}
+
+/* 主站链接：中文回 zhuanuc，英文和西班牙文去 ucplan */
+function mainSiteUrl() {
+  return APP_LANG === "zh" ? "https://zhuanuc.com" : "https://ucplan.org/?ref=transferos-guide";
 }
 
 function setLang(l) {

@@ -331,7 +331,7 @@ function tag_render(r) {
     <div class="card">
       <div class="btn-row">
         <button type="button" class="btn ghost" onclick="tag_saveResult(this)">${escapeHtml(t("fin_save_btn"))}</button>
-        <a class="btn" style="text-align:center;text-decoration:none" href="https://zhuanuc.com" target="_blank" rel="noopener">${escapeHtml(t("fin_home"))}</a>
+        <a class="btn" style="text-align:center;text-decoration:none" href="${mainSiteUrl()}" target="_blank" rel="noopener">${escapeHtml(t("fin_home"))}</a>
       </div>
       <div class="hint" style="margin-top:8px">${escapeHtml(t("fin_note"))}</div>
     </div>`;
