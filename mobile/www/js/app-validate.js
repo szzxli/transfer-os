@@ -362,10 +362,16 @@ function va_render(d) {
     html += `<div class="card">
       <div class="btn-row">
         <button type="button" class="btn ghost" onclick="va_saveResult(this)">${va_escape(t("fin_save_btn"))}</button>
-        <a class="btn" style="text-align:center;text-decoration:none" href="https://zhuanuc.com" target="_blank" rel="noopener">${va_escape(t("fin_home"))}</a>
+        <a class="btn" style="text-align:center;text-decoration:none" href="${mainSiteUrl()}" target="_blank" rel="noopener">${va_escape(t("fin_home"))}</a>
       </div>
       <div class="hint" style="margin-top:8px">${va_escape(t("fin_note"))}</div>
     </div>`;
+  }
+  if (VA_CMP_SECOND) {
+    html = '<div class="risk" id="valCc2Result">' + va_escape(t("v_cc2_result", { cc: d.cc_name })) + '</div>' + html;
+    /* 顶部栏是固定的：留出空间，避免遮住第一条提示 */
+    const bar = document.querySelector(".topbar");
+    if (bar) box.style.scrollMarginTop = (bar.getBoundingClientRect().height + 8) + "px";
   }
   box.innerHTML = html || (`<div class="empty-card"><div class="illus">${illus("search")}</div>`
     + `<div class="empty-title">${va_escape(t("empty_title"))}</div>`

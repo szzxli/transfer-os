@@ -1823,7 +1823,7 @@ function cmp_render(d, opts) {
     html += `<div class="card">
       <div class="btn-row">
         <button type="button" class="btn ghost" onclick="cmp_saveResult(this)">${cmp_escape(t("fin_save_btn"))}</button>
-        <a class="btn" style="text-align:center;text-decoration:none" href="https://zhuanuc.com" target="_blank" rel="noopener">${cmp_escape(t("fin_home"))}</a>
+        <a class="btn" style="text-align:center;text-decoration:none" href="${mainSiteUrl()}" target="_blank" rel="noopener">${cmp_escape(t("fin_home"))}</a>
       </div>
       <div class="hint" style="margin-top:8px">${cmp_escape(t("fin_note"))}</div>
     </div>`;
