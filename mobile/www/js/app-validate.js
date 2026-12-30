@@ -57,6 +57,7 @@ function va_init() {
     va_placeholder();
   }
   applyI18n();
+  if (!missing.length) va_fromCompare();
 }
 
 function va_placeholder() {
@@ -103,6 +104,79 @@ function va_parsePlan(text) {
   }
   if (!seenTerm && loose.length) plan[t("v_default_term")] = loose;
   return plan;
+}
+
+let VA_CMP_SECOND = false;
+
+/* 跨页打通：compare 页"下一步"带过来的第一所学校+专业+目标+课程 */
+function va_fromCompare() {
+  let cmp = null, saved = null;
+  try {
+    if (new URLSearchParams(location.search).get("from") !== "compare") return;
+    cmp = JSON.parse(localStorage.getItem("transferos_cmp_form") || "null");
+    saved = JSON.parse(localStorage.getItem(VA_LS_KEY) || "null");
+  } catch (e) {
+    if (!cmp) return;
+  }
+  if (!cmp || typeof cmp !== "object" || !cmp.cc_name) return;
+  if (!VA_OPTS.ccs.includes(cmp.cc_name)) return;
+
+  const rawCourses = Array.isArray(cmp.courses) ? cmp.courses.join("\n") : String(cmp.courses || "");
+  const courses = rawCourses.split(/[\n,，;；]+/).map(c => c.trim()).filter(Boolean);
+  const available = Object.keys((VA_OPTS.by_cc[cmp.cc_name]) || {});
+  const wanted = Array.isArray(cmp.targets) ? cmp.targets : available;
+  const next = {
+    cc_name: cmp.cc_name,
+    major_query: String(cmp.major_query || "").trim() || "computer science",
+    targets: available.filter(x => wanted.includes(x)),
+    plan: courses.join("\n"),
+  };
+
+  if (cmp.cc2_name && cmp.cc2_name !== cmp.cc_name) {
+    VA_CMP_SECOND = true;
+    const note = document.querySelector('[data-i18n="val_cc2_note"]');
+    if (note) note.className = "risk";
+  }
+
+  const apply = function () {
+    const btn = document.getElementById("useCompare");
+    if (btn) btn.remove();
+    document.getElementById("cc").value = next.cc_name;
+    document.getElementById("major").value = next.major_query;
+    document.getElementById("plan").value = next.plan;
+    va_renderTargets();
+    document.querySelectorAll("#targets .chip").forEach(ch => {
+      ch.classList.toggle("on", next.targets.includes(ch.dataset.v));
+    });
+    va_run();
+  };
+
+  const hasSaved = saved && typeof saved === "object"
+    && (saved.cc_name || saved.plan);
+  if (hasSaved) {
+    const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+    const savedTargets = Array.isArray(saved.targets)
+      ? saved.targets.map(String).slice().sort() : [];
+    const savedPlan = String(saved.plan || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    const same = saved.cc_name === next.cc_name
+      && (String(saved.major_query || "").trim() || "computer science") === next.major_query
+      && sameList(savedTargets, next.targets.slice().sort())
+      && sameList(savedPlan, courses);
+    if (!same) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "useCompare";
+      btn.className = "btn";
+      btn.style.marginBottom = "12px";
+      btn.setAttribute("data-i18n", "btn_from_compare");
+      btn.textContent = t("btn_from_compare");
+      btn.onclick = apply;
+      const card = document.querySelector(".page > .card");
+      card.insertBefore(btn, card.firstChild);
+      return;
+    }
+  }
+  apply();
 }
 
 function va_handoff() {
